@@ -19,7 +19,7 @@ func donate_pressed(id:String):
 		$MarginContainer/VBoxContainer/debug.text="Esperando autorización de acceso..."
 
 func _on_HTTPRequest_request_completed(result, response_code, headers, body):
-	$MarginContainer/VBoxContainer/debug.text=""
+#	$MarginContainer/VBoxContainer/debug.text=""
 	var temp:String=body.get_string_from_utf8()
 	if temp.begins_with("["):
 		var json = JSON.parse(temp)
@@ -28,7 +28,7 @@ func _on_HTTPRequest_request_completed(result, response_code, headers, body):
 			GameInstance.premium=true
 			GameInstance.save_conf()
 			$MarginContainer/VBoxContainer/debug.text="Donación efectuada. ¡Gracias!"
-	else:
+	elif temp.length()>0:
 		$MarginContainer/VBoxContainer/debug.text="Autorización recibida"
 		GameInstance.token=temp
 		GameInstance.save_conf()
