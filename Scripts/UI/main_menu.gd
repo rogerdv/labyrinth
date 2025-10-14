@@ -8,8 +8,7 @@ func _ready():
 	
 	if OS.has_touchscreen_ui_hint():
 			OS.request_permissions()
-		#print("Plugin loaded")
-	#	$demo.text="Plugin loaded"
+	
 	#var info = get_node("info")
 	#info.text = "Database size "+String(GameInstance.easy.size())
 	
