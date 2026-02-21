@@ -7,6 +7,7 @@ var stop:bool = false
 var player_icon = preload("res://Images/player_image.png")
 
 func _ready() -> void:
+#	MobileAds.initialize()
 	GameInstance.KeysUsed += GameInstance.SceneKeysUsed
 	GameInstance.BombsUsed += GameInstance.SceneBombsUsed
 	GameInstance.GhostsKilled += GameInstance.SceneGhostsKilled
