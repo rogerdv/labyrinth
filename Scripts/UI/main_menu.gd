@@ -3,8 +3,8 @@ extends Control
 var plugin 
 
 func _ready():	
-	$PanelContainer/VBoxContainer2/HBoxContainer/old_mode.pressed = GameInstance.old_mode
-	$PanelContainer/VBoxContainer2/HBoxContainer2/invert.pressed = GameInstance.invert_control
+	$PanelContainer/VBoxContainer2/HBoxContainer/old_mode.button_pressed = GameInstance.old_mode
+	$PanelContainer/VBoxContainer2/HBoxContainer2/invert.button_pressed = GameInstance.invert_control
 	
 	if OS.has_touchscreen_ui_hint():
 			OS.request_permissions()
@@ -24,7 +24,7 @@ func _on_newgame_pressed():
 	GameInstance.KeysUsed = 0
 	GameInstance.GhostsKilled
 	GameInstance.save_conf()
-	get_tree().change_scene("res://Scenes/Intro.tscn")        
+	get_tree().change_scene_to_file("res://Scenes/Intro.tscn")        
 
 
 func _on_quit_pressed():
@@ -38,11 +38,11 @@ func _on_continue_pressed() -> void:
 
 
 func _on_credits_pressed() -> void:
-	get_tree().change_scene("res://Scenes/credits.tscn")
+	get_tree().change_scene_to_file("res://Scenes/credits.tscn")
 
 
 func _on_instructions_pressed() -> void:
-	get_tree().change_scene("res://Scenes/Instructions.tscn")
+	get_tree().change_scene_to_file("res://Scenes/Instructions.tscn")
 
 
 func _on_old_mode_toggled(button_pressed: bool) -> void:
@@ -54,4 +54,4 @@ func _on_invert_toggled(button_pressed):
 
 
 func _on_donate_pressed():
-	get_tree().change_scene("res://Scenes/Donate.tscn")
+	get_tree().change_scene_to_file("res://Scenes/Donate.tscn")

@@ -1,20 +1,20 @@
 [gd_scene load_steps=16 format=2]
 
 [ext_resource path="res://Scripts/UI/Joystick_Button.gd" type="Script" id=1]
-[ext_resource path="res://Images/AllAxis_Outline.png" type="Texture" id=2]
-[ext_resource path="res://Images/Handle_Outline.png" type="Texture" id=3]
-[ext_resource path="res://Images/Handle_Outline_Drag.png" type="Texture" id=4]
-[ext_resource path="res://Images/progress_bar/bar_under.png" type="Texture" id=5]
-[ext_resource path="res://Images/progress_bar/animated_bar.tres" type="Texture" id=6]
-[ext_resource path="res://UI/ale_dynamicfont.tres" type="DynamicFont" id=7]
+[ext_resource path="res://Images/AllAxis_Outline.png" type="Texture2D" id=2]
+[ext_resource path="res://Images/Handle_Outline.png" type="Texture2D" id=3]
+[ext_resource path="res://Images/Handle_Outline_Drag.png" type="Texture2D" id=4]
+[ext_resource path="res://Images/progress_bar/bar_under.png" type="Texture2D" id=5]
+[ext_resource path="res://Images/progress_bar/animated_bar.tres" type="Texture2D" id=6]
+[ext_resource path="res://UI/ale_dynamicfont.tres" type="FontFile" id=7]
 [ext_resource path="res://Scripts/UI/InfoBar.gd" type="Script" id=8]
 [ext_resource path="res://UI/ScoreUpdateOnStart.gd" type="Script" id=9]
 [ext_resource path="res://UI/lab_theme.tres" type="Theme" id=10]
-[ext_resource path="res://Images/map_pressed.png" type="Texture" id=11]
-[ext_resource path="res://Images/Key.png" type="Texture" id=12]
-[ext_resource path="res://Images/bomb_pressed.png" type="Texture" id=14]
-[ext_resource path="res://Images/bomb_normal.png" type="Texture" id=15]
-[ext_resource path="res://Images/map_normal.png" type="Texture" id=16]
+[ext_resource path="res://Images/map_pressed.png" type="Texture2D" id=11]
+[ext_resource path="res://Images/Key.png" type="Texture2D" id=12]
+[ext_resource path="res://Images/bomb_pressed.png" type="Texture2D" id=14]
+[ext_resource path="res://Images/bomb_normal.png" type="Texture2D" id=15]
+[ext_resource path="res://Images/map_normal.png" type="Texture2D" id=16]
 
 [node name="UI" type="Control"]
 anchor_right = 1.0
@@ -34,12 +34,12 @@ position = Vector2( 761.368, 389.882 )
 normal = ExtResource( 16 )
 pressed = ExtResource( 11 )
 
-[node name="Sprite" type="Sprite" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2( 100, 385 )
 scale = Vector2( 1.2, 1.2 )
 texture = ExtResource( 2 )
 
-[node name="TouchScreenButton" type="TouchScreenButton" parent="Sprite"]
+[node name="TouchScreenButton" type="TouchScreenButton" parent="Sprite2D"]
 position = Vector2( -32.7, -32.744 )
 normal = ExtResource( 3 )
 pressed = ExtResource( 4 )
@@ -52,92 +52,92 @@ __meta__ = {
 }
 
 [node name="Cont" type="HBoxContainer" parent="MarginContainer"]
-margin_right = 854.0
-margin_bottom = 64.0
-rect_min_size = Vector2( 800, 64 )
+offset_right = 854.0
+offset_bottom = 64.0
+custom_minimum_size = Vector2( 800, 64 )
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme = ExtResource( 10 )
-custom_constants/separation = 4
+theme_override_constants/separation = 4
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="ScoreLabel" type="Label" parent="MarginContainer/Cont"]
-margin_right = 60.0
-margin_bottom = 64.0
-rect_min_size = Vector2( 60, 0 )
+offset_right = 60.0
+offset_bottom = 64.0
+custom_minimum_size = Vector2( 60, 0 )
 size_flags_vertical = 3
 text = "score"
 align = 2
 valign = 1
 
 [node name="Score" type="Label" parent="MarginContainer/Cont"]
-margin_left = 64.0
-margin_right = 79.0
-margin_bottom = 64.0
-rect_min_size = Vector2( 15, 0 )
+offset_left = 64.0
+offset_right = 79.0
+offset_bottom = 64.0
+custom_minimum_size = Vector2( 15, 0 )
 size_flags_vertical = 3
-custom_fonts/font = ExtResource( 7 )
+theme_override_fonts/font = ExtResource( 7 )
 text = "0"
 valign = 1
 script = ExtResource( 9 )
 
 [node name="TextureRect" type="TextureRect" parent="MarginContainer/Cont"]
-margin_left = 83.0
-margin_right = 115.0
-margin_bottom = 64.0
-rect_min_size = Vector2( 32, 32 )
+offset_left = 83.0
+offset_right = 115.0
+offset_bottom = 64.0
+custom_minimum_size = Vector2( 32, 32 )
 texture = ExtResource( 12 )
 expand = true
 stretch_mode = 6
 
 [node name="keys" type="Label" parent="MarginContainer/Cont"]
-margin_left = 119.0
-margin_right = 135.0
-margin_bottom = 64.0
-rect_min_size = Vector2( 16, 0 )
+offset_left = 119.0
+offset_right = 135.0
+offset_bottom = 64.0
+custom_minimum_size = Vector2( 16, 0 )
 size_flags_vertical = 3
 text = "0"
 valign = 1
 
 [node name="TextureRect2" type="TextureRect" parent="MarginContainer/Cont"]
-margin_left = 139.0
-margin_right = 203.0
-margin_bottom = 64.0
-rect_min_size = Vector2( 32, 32 )
+offset_left = 139.0
+offset_right = 203.0
+offset_bottom = 64.0
+custom_minimum_size = Vector2( 32, 32 )
 texture = ExtResource( 15 )
 
 [node name="bombs" type="Label" parent="MarginContainer/Cont"]
-margin_left = 207.0
-margin_right = 223.0
-margin_bottom = 64.0
-rect_min_size = Vector2( 16, 0 )
+offset_left = 207.0
+offset_right = 223.0
+offset_bottom = 64.0
+custom_minimum_size = Vector2( 16, 0 )
 size_flags_vertical = 3
 text = "0"
 valign = 1
 
 [node name="Control" type="Control" parent="MarginContainer/Cont"]
-margin_left = 227.0
-margin_right = 277.0
-margin_bottom = 64.0
-rect_min_size = Vector2( 50, 0 )
+offset_left = 227.0
+offset_right = 277.0
+offset_bottom = 64.0
+custom_minimum_size = Vector2( 50, 0 )
 
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer/Cont"]
-margin_left = 281.0
-margin_right = 854.0
-margin_bottom = 64.0
+offset_left = 281.0
+offset_right = 854.0
+offset_bottom = 64.0
 size_flags_horizontal = 3
-custom_constants/margin_right = 5
-custom_constants/margin_top = 11
-custom_constants/margin_left = 0
-custom_constants/margin_bottom = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_top = 11
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_bottom = 5
 
-[node name="progress" type="TextureProgress" parent="MarginContainer/Cont/MarginContainer"]
-margin_top = 11.0
-margin_right = 568.0
-margin_bottom = 59.0
-rect_min_size = Vector2( 258, 20 )
+[node name="progress" type="TextureProgressBar" parent="MarginContainer/Cont/MarginContainer"]
+offset_top = 11.0
+offset_right = 568.0
+offset_bottom = 59.0
+custom_minimum_size = Vector2( 258, 20 )
 size_flags_horizontal = 3
 value = 100.0
 texture_under = ExtResource( 5 )

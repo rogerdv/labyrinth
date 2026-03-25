@@ -1,14 +1,14 @@
 [gd_scene load_steps=6 format=2]
 
 [ext_resource path="res://Scripts/UI/Joystick_Button.gd" type="Script" id=1]
-[ext_resource path="res://Images/AllAxis_Outline.png" type="Texture" id=2]
-[ext_resource path="res://Images/Handle_Outline.png" type="Texture" id=3]
-[ext_resource path="res://Images/Handle_Outline_Drag.png" type="Texture" id=4]
+[ext_resource path="res://Images/AllAxis_Outline.png" type="Texture2D" id=2]
+[ext_resource path="res://Images/Handle_Outline.png" type="Texture2D" id=3]
+[ext_resource path="res://Images/Handle_Outline_Drag.png" type="Texture2D" id=4]
 
 [sub_resource type="CircleShape2D" id=1]
 radius = 30.0
 
-[node name="Joystick" type="Sprite"]
+[node name="Joystick" type="Sprite2D"]
 position = Vector2( 64, 64 )
 texture = ExtResource( 2 )
 

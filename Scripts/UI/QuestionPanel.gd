@@ -75,12 +75,12 @@ func AnswerPressed(extra_arg_0: int) -> void:
 		if mode == 1:
 			#replace tile by animated door
 			tmap.set_cell(x, y, 3)
-			var d_anim = door_anim.instance()
+			var d_anim = door_anim.instantiate()
 			#d_anim.tile_map = tmap
 			#d_anim.tile_index = 3
 			#d_anim.x =x 
 			#d_anim.y = y
-			var pos =tmap.map_to_world(Vector2(x, y))
+			var pos =tmap.map_to_local(Vector2(x, y))
 			d_anim.position = pos+Vector2(32,32)
 			get_parent().get_parent().add_child(d_anim)
 			get_parent().get_node("../SceneInfo").SceneScore +=10

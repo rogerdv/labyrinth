@@ -11,7 +11,7 @@ func _ready() -> void:
 	GameInstance.KeysUsed += GameInstance.SceneKeysUsed
 	GameInstance.BombsUsed += GameInstance.SceneBombsUsed
 	GameInstance.GhostsKilled += GameInstance.SceneGhostsKilled
-	$TextureProgress.value = GameInstance.time / GameInstance.MAXTIME * 100	
+	$TextureProgressBar.value = GameInstance.time / GameInstance.MAXTIME * 100	
 	if GameInstance.NextScene.find("victory",0)==-1:
 		var st = GameInstance.NextScene.left(GameInstance.NextScene.length()-5)
 		var num = st.right(st.length()-2)	
@@ -34,11 +34,11 @@ func _process(delta: float) -> void:
 			count = 0
 			$HBoxContainer/val.text = String(GameInstance.score)
 			var perc = GameInstance.time/GameInstance.MAXTIME*100
-			$TextureProgress.value = perc
+			$TextureProgressBar.value = perc
 			
 
 
 func _on_Button_pressed() -> void:
 	#load next scene
 	if stop:
-		get_tree().change_scene(GameInstance.NextScene)
+		get_tree().change_scene_to_file(GameInstance.NextScene)

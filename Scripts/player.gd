@@ -1,8 +1,8 @@
-extends KinematicBody2D
+extends CharacterBody2D
 
 
-onready var joystick = get_parent().get_node("CanvasLayer/UI").get_joystick()
-onready var anim_mode = $AnimationTree.get("parameters/playback")
+@onready var joystick = get_parent().get_node("CanvasLayer/UI").get_joystick()
+@onready var anim_mode = $AnimationTree.get("parameters/playback")
 
 const bomb = preload("res://Scenes/bomb_projectile.tscn")
 var vec:Vector2
@@ -26,33 +26,33 @@ func _input(event):
 	
 	#release events
 	if event is InputEventKey and not event.pressed: 
-		if event.scancode==KEY_W:
+		if event.keycode==KEY_W:
 			dir_vec.y=0			
 			
-		if event.scancode==KEY_S:
+		if event.keycode==KEY_S:
 			dir_vec.y=0						
 			
-		if event.scancode==KEY_A:
+		if event.keycode==KEY_A:
 			dir_vec.x=0						
 			
-		if event.scancode==KEY_D:
+		if event.keycode==KEY_D:
 			dir_vec.x=0			
 	
 	#key pressed events
 	if event is InputEventKey and event.pressed: 
-		if event.scancode==KEY_SPACE:
+		if event.keycode==KEY_SPACE:
 			FireBomb()
 		
-		if event.scancode==KEY_W:					
+		if event.keycode==KEY_W:					
 			dir_vec.y=-1			
 			
-		if event.scancode==KEY_S:	
+		if event.keycode==KEY_S:	
 			dir_vec.y=1								
 				
-		if event.scancode==KEY_A:
+		if event.keycode==KEY_A:
 			dir_vec.x=-1			
 			
-		if event.scancode==KEY_D:
+		if event.keycode==KEY_D:
 			dir_vec.x=1			
 					
 	
@@ -92,7 +92,8 @@ func _physics_process(delta):
 		
 	if !GameInstance.paused:			
 			
-		move_and_slide(vec * 150)		
+		set_velocity(vec * 150)
+		move_and_slide()		
 		
 		if vec!=Vector2.ZERO:
 			last_vector = vec
@@ -108,11 +109,11 @@ func _physics_process(delta):
 			$AudioStreamPlayer2D.stop()		
 
 			
-		if (get_slide_count() > 0):
+		if (get_slide_collision_count() > 0):
 			coll = get_slide_collision(0)				
 			#$AnimationPlayer.stop()
 			$AudioStreamPlayer2D.stop()	
-			$RayCast2D.cast_to = vec* Vector2(30,30)
+			$RayCast2D.target_position = vec* Vector2(30,30)
 			#print("Collided with: ", coll.collider.name)
 				
 		
@@ -121,16 +122,16 @@ func _process(delta: float) -> void:
 		counter+=delta
 		if counter>0.5:
 			counter=0
-			if $Sprite.scale.x==1:
-				$Sprite.scale.x=2
-				$Sprite.scale.y=2
+			if $Sprite2D.scale.x==1:
+				$Sprite2D.scale.x=2
+				$Sprite2D.scale.y=2
 			else:
-				$Sprite.scale.x=1
-				$Sprite.scale.y=1
+				$Sprite2D.scale.x=1
+				$Sprite2D.scale.y=1
 	else:
-		if $Sprite.scale.x==2:
-			$Sprite.scale.x=1
-			$Sprite.scale.y=1
+		if $Sprite2D.scale.x==2:
+			$Sprite2D.scale.x=1
+			$Sprite2D.scale.y=1
 
 func ToggleCollision(toggle:bool):
 	$CollisionShape2D.disabled = toggle
@@ -146,7 +147,7 @@ func FireBomb():
 	GameInstance.bombs-=1
 	get_parent().get_node("CanvasLayer/UI").set_bombs(GameInstance.bombs)
 	GameInstance.BombsUsed+=1
-	var b = bomb.instance()	
+	var b = bomb.instantiate()	
 	
 	b.dir = last_vector
 

@@ -9,7 +9,7 @@ extends Control
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	if GameInstance.old_mode:
-		var d = Directory.new()
+		var d = DirAccess.new()
 		d.remove("user://savedgame")
 		
 
@@ -20,4 +20,4 @@ func _ready() -> void:
 
 
 func _on_Button_pressed() -> void:
-	get_tree().change_scene("res://Scenes/main_menu.tscn")
+	get_tree().change_scene_to_file("res://Scenes/main_menu.tscn")

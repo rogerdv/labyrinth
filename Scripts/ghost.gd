@@ -1,16 +1,16 @@
-extends KinematicBody2D
+extends CharacterBody2D
 
 
-export(int) var chance = 20
+@export var chance: int = 20
 var PlayerVisible:bool = false
 var path
-onready var nav = get_node("../Navigation2D")
+@onready var nav = get_node("../Navigation2D")
 const CHARACTER_SPEED = 110
 var DelayCounter = 0
-onready var anim_mode = $AnimationTree.get("parameters/playback")
+@onready var anim_mode = $AnimationTree.get("parameters/playback")
 
 func _ready() -> void:
-	$Sprite.visible = false
+	$Sprite2D.visible = false
 	$Area2D.monitoring = false
 	#$AnimationPlayer.play("idle")
 
@@ -18,16 +18,16 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	var player_pos = get_node("../player").position	
 	
-	if !$Sprite.visible and PlayerVisible and !GameInstance.paused and position.distance_to(player_pos)<350:
+	if !$Sprite2D.visible and PlayerVisible and !GameInstance.paused and position.distance_to(player_pos)<350:
 		var r = randi()%1000
 		if r < chance:
-			$Sprite.visible = true
+			$Sprite2D.visible = true
 			$Area2D.monitoring = true
 			$AudioStreamPlayer2D.play()
 			anim_mode.start("spawn")
 			#$AnimationPlayer.play("spawn")
 
-	if $Sprite.visible and !GameInstance.paused:		#We are working
+	if $Sprite2D.visible and !GameInstance.paused:		#We are working
 		if DelayCounter<1:
 			DelayCounter+=delta
 			return
@@ -73,7 +73,7 @@ func move_along_path(distance):
 
 		# the position to move to falls between two points
 		if distance <= distance_between_points and distance_between_points>0:
-			global_position = last_point.linear_interpolate(path[0], distance / distance_between_points)
+			global_position = last_point.lerp(path[0], distance / distance_between_points)
 			return
 
 		# the position is past the end of the segment
@@ -93,14 +93,14 @@ func _on_VisibilityNotifier2D_screen_entered() -> void:
 
 func _on_VisibilityNotifier2D_screen_exited() -> void:	
 	PlayerVisible = false
-	$Sprite.visible = false
+	$Sprite2D.visible = false
 	$Area2D.monitoring = false
 	$AudioStreamPlayer2D.stop()
 
 
 func _on_Area2D_body_entered(body: Node) -> void:
-	if body.name=="player" and $Sprite.visible:
-		var panel = preload("res://UI/QuestionPanel.tscn").instance()
+	if body.name=="player" and $Sprite2D.visible:
+		var panel = preload("res://UI/QuestionPanel.tscn").instantiate()
 		#panel.connect("correct",get_node("../SceneInfo"),"correct")
 		#panel.connect("wrong",get_node("../SceneInfo"),"wrong")
 		panel.mode = 2

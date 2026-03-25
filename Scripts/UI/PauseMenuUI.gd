@@ -13,13 +13,13 @@ func _ready() -> void:
 func _input(event):	
 	
 	if event is InputEventKey and event.pressed:
-		if event.scancode == KEY_ESCAPE:
+		if event.keycode == KEY_ESCAPE:
 			GameInstance.paused=false
 			queue_free()
 		
 func _on_yes_pressed() -> void:
 	GameInstance.SaveGame()
-	get_tree().change_scene("res://Scenes/main_menu.tscn")
+	get_tree().change_scene_to_file("res://Scenes/main_menu.tscn")
 
 
 func _on_no_pressed() -> void:

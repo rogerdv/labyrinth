@@ -11,14 +11,14 @@ func _ready() -> void:
 
 func _physics_process(_delta):
 	if is_colliding():
-		var BlastEffect = blast.instance()		
-		cast_to = Vector2(0,0)
+		var BlastEffect = blast.instantiate()		
+		target_position = Vector2(0,0)
 		var collider = get_collider()
 		#print("Collided with: ", collider.name)
 		if collider.is_in_group("tilemap"):
 			var point = get_collision_point() - get_collision_normal() * save_margin
-			var map_point = collider.world_to_map(point)
-			var pos =collider.map_to_world(Vector2(map_point.x, map_point.y))
+			var map_point = collider.local_to_map(point)
+			var pos =collider.map_to_local(Vector2(map_point.x, map_point.y))
 			
 			BlastEffect.position = pos+Vector2(32,32)
 			get_parent().get_parent().add_child(BlastEffect)

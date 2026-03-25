@@ -1,6 +1,6 @@
 extends Navigation2D
 
-export(float) var CHARACTER_SPEED = 400.0
+@export var CHARACTER_SPEED: float = 400.0
 var path = []
 
 # The 'click' event is a custom input action defined in
@@ -34,7 +34,7 @@ func move_along_path(distance):
 
 		# the position to move to falls between two points
 		if distance <= distance_between_points:
-			$Character.position = last_point.linear_interpolate(path[0], distance / distance_between_points)
+			$Character.position = last_point.lerp(path[0], distance / distance_between_points)
 			return
 
 		# the position is past the end of the segment

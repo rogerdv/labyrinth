@@ -1,7 +1,7 @@
 extends Node
 
 
-export(String) var NextLevel
+@export var NextLevel: String
 var SceneScore: int =0
 var Start:Vector2
 var timer:float = 0
@@ -16,7 +16,7 @@ var correct_sound = preload("res://Sounds/sfx_sounds_fanfare3.wav")
 func _ready() -> void:
 	Start = get_node("../player").position
 	# No longer applies
-	get_node("../player").connect("animation_finished", self, "animation_finished")
+	get_node("../player").connect("animation_finished", Callable(self, "animation_finished"))
 	GameInstance.time = GameInstance.MAXTIME
 	GameInstance.SceneScore = 0
 	GameInstance.SceneBombsUsed = 0
@@ -33,22 +33,22 @@ func _input(event: InputEvent) -> void:
 			display_map()
 		
 	if event is InputEventKey and event.pressed and !GameInstance.paused:
-		if event.scancode == KEY_M:
+		if event.keycode == KEY_M:
 			display_map()			
-		elif event.scancode == KEY_F5:
+		elif event.keycode == KEY_F5:
 			GameInstance.SaveGame()
-		elif 	event.scancode == KEY_F6:
+		elif 	event.keycode == KEY_F6:
 			GameInstance.LoadGame()
-		elif event.scancode == KEY_ESCAPE:
+		elif event.keycode == KEY_ESCAPE:
 			GameInstance.paused = true			
-			get_node("../CanvasLayer").add_child(PauseMenuScene.instance())		
+			get_node("../CanvasLayer").add_child(PauseMenuScene.instantiate())		
 	
 	if Input.is_action_just_pressed("map"):
 		display_map()
 		
 	if Input.is_action_just_pressed("pause"):
 		GameInstance.paused = true			
-		get_node("../CanvasLayer").add_child(PauseMenuScene.instance())	
+		get_node("../CanvasLayer").add_child(PauseMenuScene.instantiate())	
 	
 
 func _process(delta: float) -> void:
@@ -87,7 +87,7 @@ func _notification(what):
 
 func _on_Back_pressed():
 	GameInstance.paused = true			
-	get_node("../CanvasLayer").add_child(PauseMenuScene.instance())
+	get_node("../CanvasLayer").add_child(PauseMenuScene.instantiate())
 	
 func display_map():
 	if !mapmode and mapviews<4:
@@ -114,7 +114,7 @@ func display_map():
 
 
 func _on_limit_body_entered(body: Node) -> void:
-	get_tree().change_scene("res://Scenes/Defeat.tscn")
+	get_tree().change_scene_to_file("res://Scenes/Defeat.tscn")
 	
 func _gui_event(event: InputEvent):
 	
@@ -124,4 +124,4 @@ func _gui_event(event: InputEvent):
 
 func animation_finished(animation):	
 	print(animation)
-	get_tree().change_scene("res://Scenes/Defeat.tscn")
+	get_tree().change_scene_to_file("res://Scenes/Defeat.tscn")

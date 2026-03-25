@@ -22,7 +22,9 @@ func _on_HTTPRequest_request_completed(result, response_code, headers, body):
 #	$MarginContainer/VBoxContainer/debug.text=""
 	var temp:String=body.get_string_from_utf8()
 	if temp.begins_with("["):
-		var json = JSON.parse(temp)
+		var test_json_conv = JSON.new()
+		test_json_conv.parse(temp)
+		var json = test_json_conv.get_data()
 		print(json.result)
 		if json.result.size()>0:
 			GameInstance.premium=true
@@ -40,4 +42,4 @@ func _on_Timer_timeout():
 
 
 func _on_close_pressed():
-	get_tree().change_scene("res://Scenes/main_menu.tscn")
+	get_tree().change_scene_to_file("res://Scenes/main_menu.tscn")

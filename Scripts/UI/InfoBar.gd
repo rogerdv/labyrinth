@@ -7,10 +7,10 @@ const BUTTONS_LEFT_X = 30
 
 func _ready() -> void:
 	if not OS.has_touchscreen_ui_hint():
-		$Sprite.visible=false
+		$Sprite2D.visible=false
 	else:
 		if GameInstance.invert_control:
-			$Sprite.position.x = JOYSTICK_RIGHT_X
+			$Sprite2D.position.x = JOYSTICK_RIGHT_X
 			$Fire.position.x = BUTTONS_LEFT_X
 			$Map.position.x  = BUTTONS_LEFT_X
 
@@ -34,11 +34,11 @@ func ui_visible(toggle:bool):
 	$Map.visible = toggle
 	$MarginContainer/Cont.visible = toggle
 	if OS.has_touchscreen_ui_hint():
-		$Sprite.visible = toggle
+		$Sprite2D.visible = toggle
 
 func _on_Fire_pressed() -> void:
 	get_node("../../player").FireBomb()
 	
 func get_joystick():
 	if OS.has_touchscreen_ui_hint():
-		return $Sprite/TouchScreenButton
+		return $Sprite2D/TouchScreenButton

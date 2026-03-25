@@ -90,10 +90,10 @@ func LoadGame():
 	#	GameInstance.old_mode = false
 		
 	savedfile.close()
-	get_tree().change_scene(scene)
+	get_tree().change_scene_to_file(scene)
 
 func delete_game():
-	var dir = Directory.new()
+	var dir = DirAccess.new()
 	if dir.file_exists("user://savedgame"):
 		dir.remove("user://savedgame")
 	
@@ -140,7 +140,9 @@ func _read_easy_question_db_by_lang(lang):
 	var file = File.new()
 	file.open("res://QuestionsDB/easy-" + lang + ".json", File.READ)
 	
-	var json_result = JSON.parse(file.get_as_text())
+	var test_json_conv = JSON.new()
+	test_json_conv.parse(file.get_as_text())
+	var json_result = test_json_conv.get_data()
 	easy = json_result.result
 	print(easy.size())
 	error = json_result.error
@@ -152,7 +154,9 @@ func _read_ghost_question_db_by_lang(lang):
 	var file = File.new()
 	file.open("res://QuestionsDB/ghost-" + lang + ".json", File.READ)
 	
-	var json_result = JSON.parse(file.get_as_text())
+	var test_json_conv = JSON.new()
+	test_json_conv.parse(file.get_as_text())
+	var json_result = test_json_conv.get_data()
 	ghost = json_result.result
 	error = json_result.error
 	print(ghost.size())

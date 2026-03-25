@@ -17,4 +17,4 @@ func _ready() -> void:
 
 
 func _on_Button_pressed() -> void:
-	get_tree().change_scene("res://Scenes/lab01.tscn") 
+	get_tree().change_scene_to_file("res://Scenes/lab01.tscn") 

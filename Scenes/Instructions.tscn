@@ -1,17 +1,17 @@
 [gd_scene load_steps=13 format=2]
 
-[ext_resource path="res://UI/ale_title.tres" type="DynamicFont" id=1]
+[ext_resource path="res://UI/ale_title.tres" type="FontFile" id=1]
 [ext_resource path="res://UI/lab_theme.tres" type="Theme" id=2]
-[ext_resource path="res://Images/door.png" type="Texture" id=3]
-[ext_resource path="res://Images/bomb.png" type="Texture" id=4]
-[ext_resource path="res://Images/time bonus.png" type="Texture" id=5]
-[ext_resource path="res://Images/Key.png" type="Texture" id=7]
+[ext_resource path="res://Images/door.png" type="Texture2D" id=3]
+[ext_resource path="res://Images/bomb.png" type="Texture2D" id=4]
+[ext_resource path="res://Images/time bonus.png" type="Texture2D" id=5]
+[ext_resource path="res://Images/Key.png" type="Texture2D" id=7]
 [ext_resource path="res://UI/buttonstyle_normal.tres" type="StyleBox" id=8]
 [ext_resource path="res://UI/buttonstyle_pressed.tres" type="StyleBox" id=9]
 [ext_resource path="res://Scripts/UI/InstructionsUI.gd" type="Script" id=10]
-[ext_resource path="res://Images/ghost.png" type="Texture" id=11]
+[ext_resource path="res://Images/ghost.png" type="Texture2D" id=11]
 [ext_resource path="res://Scripts/UI/focus_control.gd" type="Script" id=12]
-[ext_resource path="res://Images/exit_door.png" type="Texture" id=13]
+[ext_resource path="res://Images/exit_door.png" type="Texture2D" id=13]
 
 [node name="Control" type="Control"]
 anchor_right = 1.0
@@ -24,194 +24,194 @@ __meta__ = {
 [node name="MarginContainer" type="MarginContainer" parent="."]
 anchor_right = 1.0
 anchor_bottom = 1.0
-margin_bottom = -1.0
-custom_constants/margin_right = 20
-custom_constants/margin_top = 10
-custom_constants/margin_left = 20
-custom_constants/margin_bottom = 10
+offset_bottom = -1.0
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_bottom = 10
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
-margin_left = 20.0
-margin_top = 10.0
-margin_right = 834.0
-margin_bottom = 469.0
-custom_constants/separation = 4
+offset_left = 20.0
+offset_top = 10.0
+offset_right = 834.0
+offset_bottom = 469.0
+theme_override_constants/separation = 4
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer"]
-margin_right = 814.0
-margin_bottom = 32.0
-custom_fonts/font = ExtResource( 1 )
+offset_right = 814.0
+offset_bottom = 32.0
+theme_override_fonts/font = ExtResource( 1 )
 text = "main_inst"
 align = 1
 
 [node name="HBoxContainer7" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
-margin_top = 36.0
-margin_right = 814.0
-margin_bottom = 76.0
-custom_constants/separation = 2
+offset_top = 36.0
+offset_right = 814.0
+offset_bottom = 76.0
+theme_override_constants/separation = 2
 
 [node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer7"]
-margin_right = 40.0
-margin_bottom = 40.0
-rect_min_size = Vector2( 40, 40 )
+offset_right = 40.0
+offset_bottom = 40.0
+custom_minimum_size = Vector2( 40, 40 )
 texture = ExtResource( 13 )
 expand = true
 stretch_mode = 6
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer7"]
-margin_left = 42.0
-margin_top = 6.0
-margin_right = 814.0
-margin_bottom = 33.0
+offset_left = 42.0
+offset_top = 6.0
+offset_right = 814.0
+offset_bottom = 33.0
 size_flags_horizontal = 3
 theme = ExtResource( 2 )
 text = "inst2"
 autowrap = true
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
-margin_top = 80.0
-margin_right = 814.0
-margin_bottom = 120.0
-custom_constants/separation = 2
+offset_top = 80.0
+offset_right = 814.0
+offset_bottom = 120.0
+theme_override_constants/separation = 2
 
 [node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer"]
-margin_right = 40.0
-margin_bottom = 40.0
-rect_min_size = Vector2( 40, 40 )
+offset_right = 40.0
+offset_bottom = 40.0
+custom_minimum_size = Vector2( 40, 40 )
 texture = ExtResource( 3 )
 expand = true
 stretch_mode = 6
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer"]
-margin_left = 42.0
-margin_top = 6.0
-margin_right = 814.0
-margin_bottom = 33.0
+offset_left = 42.0
+offset_top = 6.0
+offset_right = 814.0
+offset_bottom = 33.0
 size_flags_horizontal = 3
 theme = ExtResource( 2 )
 text = "door"
 autowrap = true
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
-margin_top = 124.0
-margin_right = 814.0
-margin_bottom = 164.0
-custom_constants/separation = 2
+offset_top = 124.0
+offset_right = 814.0
+offset_bottom = 164.0
+theme_override_constants/separation = 2
 
 [node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer2"]
-margin_right = 40.0
-margin_bottom = 40.0
-rect_min_size = Vector2( 40, 40 )
+offset_right = 40.0
+offset_bottom = 40.0
+custom_minimum_size = Vector2( 40, 40 )
 texture = ExtResource( 11 )
 expand = true
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2"]
-margin_left = 42.0
-margin_top = 6.0
-margin_right = 814.0
-margin_bottom = 33.0
+offset_left = 42.0
+offset_top = 6.0
+offset_right = 814.0
+offset_bottom = 33.0
 size_flags_horizontal = 3
 theme = ExtResource( 2 )
 text = "ghost"
 autowrap = true
 
 [node name="HBoxContainer3" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
-margin_top = 168.0
-margin_right = 814.0
-margin_bottom = 208.0
-custom_constants/separation = 2
+offset_top = 168.0
+offset_right = 814.0
+offset_bottom = 208.0
+theme_override_constants/separation = 2
 
 [node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer3"]
-margin_right = 40.0
-margin_bottom = 40.0
-rect_min_size = Vector2( 40, 40 )
+offset_right = 40.0
+offset_bottom = 40.0
+custom_minimum_size = Vector2( 40, 40 )
 texture = ExtResource( 5 )
 expand = true
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer3"]
-margin_left = 42.0
-margin_top = 6.0
-margin_right = 814.0
-margin_bottom = 33.0
+offset_left = 42.0
+offset_top = 6.0
+offset_right = 814.0
+offset_bottom = 33.0
 size_flags_horizontal = 3
 theme = ExtResource( 2 )
 text = "timebonus"
 autowrap = true
 
 [node name="HBoxContainer4" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
-margin_top = 212.0
-margin_right = 814.0
-margin_bottom = 252.0
-custom_constants/separation = 2
+offset_top = 212.0
+offset_right = 814.0
+offset_bottom = 252.0
+theme_override_constants/separation = 2
 
 [node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer4"]
-margin_right = 40.0
-margin_bottom = 40.0
-rect_min_size = Vector2( 40, 40 )
+offset_right = 40.0
+offset_bottom = 40.0
+custom_minimum_size = Vector2( 40, 40 )
 texture = ExtResource( 4 )
 expand = true
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer4"]
-margin_left = 42.0
-margin_top = 6.0
-margin_right = 814.0
-margin_bottom = 33.0
+offset_left = 42.0
+offset_top = 6.0
+offset_right = 814.0
+offset_bottom = 33.0
 size_flags_horizontal = 3
 theme = ExtResource( 2 )
 text = "bomb"
 autowrap = true
 
 [node name="HBoxContainer5" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
-margin_top = 256.0
-margin_right = 814.0
-margin_bottom = 296.0
-custom_constants/separation = 2
+offset_top = 256.0
+offset_right = 814.0
+offset_bottom = 296.0
+theme_override_constants/separation = 2
 
 [node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer5"]
-margin_right = 40.0
-margin_bottom = 40.0
-rect_min_size = Vector2( 40, 40 )
+offset_right = 40.0
+offset_bottom = 40.0
+custom_minimum_size = Vector2( 40, 40 )
 texture = ExtResource( 7 )
 expand = true
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer5"]
-margin_left = 42.0
-margin_top = 6.0
-margin_right = 814.0
-margin_bottom = 33.0
+offset_left = 42.0
+offset_top = 6.0
+offset_right = 814.0
+offset_bottom = 33.0
 size_flags_horizontal = 3
 theme = ExtResource( 2 )
 text = "key"
 autowrap = true
 
 [node name="HBoxContainer6" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
-margin_top = 300.0
-margin_right = 814.0
-margin_bottom = 327.0
-custom_constants/separation = 2
+offset_top = 300.0
+offset_right = 814.0
+offset_bottom = 327.0
+theme_override_constants/separation = 2
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer6"]
-margin_right = 814.0
-margin_bottom = 27.0
+offset_right = 814.0
+offset_bottom = 27.0
 size_flags_horizontal = 3
 theme = ExtResource( 2 )
 text = "map"
 autowrap = true
 
 [node name="close" type="Button" parent="MarginContainer/VBoxContainer"]
-margin_left = 347.0
-margin_top = 331.0
-margin_right = 467.0
-margin_bottom = 377.458
-rect_min_size = Vector2( 120, 0 )
+offset_left = 347.0
+offset_top = 331.0
+offset_right = 467.0
+offset_bottom = 377.458
+custom_minimum_size = Vector2( 120, 0 )
 size_flags_horizontal = 4
 theme = ExtResource( 2 )
-custom_styles/hover = ExtResource( 8 )
-custom_styles/pressed = ExtResource( 9 )
-custom_styles/normal = ExtResource( 8 )
+theme_override_styles/hover = ExtResource( 8 )
+theme_override_styles/pressed = ExtResource( 9 )
+theme_override_styles/normal = ExtResource( 8 )
 text = "close"
 script = ExtResource( 12 )
 [connection signal="pressed" from="MarginContainer/VBoxContainer/close" to="." method="_on_close_pressed"]
