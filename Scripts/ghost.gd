@@ -33,7 +33,7 @@ func _process(delta: float) -> void:
 			return
 			
 		#print("The sprite is visible, check path")
-		path = nav.get_simple_path(global_position, get_node("../player").global_position)
+		path = NavigationServer2D.map_get_path(get_world_2d().get_navigation_map(), global_position, get_node("../player").global_position, true)
 		if path.size()>0:
 			#there is a path to player
 			#print("There is path")
@@ -48,13 +48,12 @@ func _process(delta: float) -> void:
 		#var result = space_state.intersect_ray(global_position, get_node("../player").global_position, [self])
 
 func _update_navigation_path(start_position, end_position):
-	# get_simple_path is part of the Navigation2D class
-	# it returns a PoolVector2Array of points that lead you from the
-	# start_position to the end_position
-	path = nav.get_simple_path(start_position, end_position, true)
+	# Godot 4: pathfinding goes through NavigationServer2D on the world's
+	# default 2D navigation map (the TileMap feeds its navigation layers there).
+	path = NavigationServer2D.map_get_path(get_world_2d().get_navigation_map(), start_position, end_position, true)
 	# The first point is always the start_position
 	# We don't need it in this example as it corresponds to the character's position
-	path.remove(0)
+	path.remove_at(0)
 	set_process(true)
 
 
@@ -79,7 +78,7 @@ func move_along_path(distance):
 		# the position is past the end of the segment
 		distance -= distance_between_points
 		last_point = path[0]
-		path.remove(0)
+		path.remove_at(0)
 	# the character reached the end of the path
 	global_position = last_point
 	set_process(false)

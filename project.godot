@@ -1,4 +1,3 @@
-; Project was converted by built-in tool to Godot 4
 ; Engine configuration file.
 ; It's best edited using the editor UI and not directly,
 ; since the parameters that go here are not all obvious.
@@ -8,10 +7,6 @@
 ;   param=value ; assign values to parameters
 
 config_version=5
-
-_global_script_classes=[  ]
-_global_script_class_icons={
-}
 
 [admob]
 
@@ -77,6 +72,7 @@ config={
 config/name="The Labyrinth of Knowledge"
 config/description="The Labyrinth remake"
 run/main_scene="res://Scenes/main_menu.tscn"
+config/features=PackedStringArray("4.7")
 boot_splash/image="res://Images/logo-splash.png"
 config/icon="res://Images/logo ico 2.png"
 
@@ -88,44 +84,48 @@ GameInstance="*res://Scripts/GameInstance.gd"
 
 window/size/viewport_width=854
 window/size/viewport_height=480
+window/size/mode=3
 window/size/resizable=false
-window/size/fullscreen=true
-window/stretch/mode="2d"
+window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
 [input]
 
 ui_select={
 "deadzone": 0.5,
-"events": [ Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"command":false,"pressed":false,"keycode":32,"physical_keycode":0,"unicode":0,"echo":false,"script":null)
- ]
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":32,"physical_keycode":0,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
 }
 fire={
 "deadzone": 0.5,
-"events": [ Object(InputEventJoypadButton,"resource_local_to_scene":false,"resource_name":"","device":0,"button_index":2,"pressure":0.0,"pressed":false,"script":null)
- ]
+"events": [Object(InputEventJoypadButton,"resource_local_to_scene":false,"resource_name":"","device":0,"button_index":2,"pressure":0.0,"pressed":false,"script":null)
+]
 }
 map={
 "deadzone": 0.5,
-"events": [ Object(InputEventJoypadButton,"resource_local_to_scene":false,"resource_name":"","device":0,"button_index":3,"pressure":0.0,"pressed":false,"script":null)
- ]
+"events": [Object(InputEventJoypadButton,"resource_local_to_scene":false,"resource_name":"","device":0,"button_index":3,"pressure":0.0,"pressed":false,"script":null)
+]
 }
 pause={
 "deadzone": 0.5,
-"events": [ Object(InputEventJoypadButton,"resource_local_to_scene":false,"resource_name":"","device":0,"button_index":6,"pressure":0.0,"pressed":false,"script":null)
- ]
+"events": [Object(InputEventJoypadButton,"resource_local_to_scene":false,"resource_name":"","device":0,"button_index":6,"pressure":0.0,"pressed":false,"script":null)
+]
 }
+
+[internationalization]
+
+locale/translations=PackedStringArray("res://UI/text.en.translation", "res://UI/text.es.translation")
 
 [locale]
 
-translations=PackedStringArray( "res://UI/text.en.translation", "res://UI/text.es.translation" )
+translations=PackedStringArray("res://UI/text.en.translation", "res://UI/text.es.translation")
 
 [rendering]
 
-quality/driver/driver_name="GLES2"
-quality/driver/fallback_to_gles2=true
-2d/snapping/use_gpu_pixel_snap=true
-vram_compression/import_etc=true
-environment/defaults/default_clear_color=Color( 0, 0, 0.0117647, 1 )
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+environment/defaults/default_clear_color=Color(0, 0, 0.0117647, 1)
+2d/snap/snap_2d_transforms_to_pixel=true
+2d/snap/snap_2d_vertices_to_pixel=true
 environment/defaults/default_environment="res://default_env.tres"
-quality/2d/use_pixel_snap=true

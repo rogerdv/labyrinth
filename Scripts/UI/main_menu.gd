@@ -6,16 +6,16 @@ func _ready():
 	$PanelContainer/VBoxContainer2/HBoxContainer/old_mode.button_pressed = GameInstance.old_mode
 	$PanelContainer/VBoxContainer2/HBoxContainer2/invert.button_pressed = GameInstance.invert_control
 	
-	if OS.has_touchscreen_ui_hint():
+	if DisplayServer.is_touchscreen_available():
 			OS.request_permissions()
 	
 	#var info = get_node("info")
-	#info.text = "Database size "+String(GameInstance.easy.size())
+	#info.text = "Database size "+str(GameInstance.easy.size())
 	
 	#if GameInstance.error != OK:
-	#	info.text = OS.get_locale() + " Error loadig json " + String(GameInstance.error)
+	#	info.text = OS.get_locale() + " Error loadig json " + str(GameInstance.error)
 	#else:
-	#	info.text = String(GameInstance.error) + ": No error, Database size " + String(GameInstance.ghost.size()) + " lang " + OS.get_locale()
+	#	info.text = str(GameInstance.error) + ": No error, Database size " + str(GameInstance.ghost.size()) + " lang " + OS.get_locale()
 
 
 func _on_newgame_pressed():

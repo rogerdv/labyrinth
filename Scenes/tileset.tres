@@ -1,278 +1,758 @@
-[gd_resource type="TileSet" load_steps=29 format=2]
+[gd_resource type="TileSet" format=3 uid="uid://c8wosfkjv4qxq"]
 
-[ext_resource path="res://Images/door.png" type="Texture2D" id=1]
-[ext_resource path="res://Images/wall.png" type="Texture2D" id=2]
-[ext_resource path="res://Images/exit_door.png" type="Texture2D" id=3]
-[ext_resource path="res://Images/floor.png" type="Texture2D" id=4]
-[ext_resource path="res://Images/walls/wall-1.0.png" type="Texture2D" id=5]
-[ext_resource path="res://Images/walls/wall-1.3.png" type="Texture2D" id=6]
-[ext_resource path="res://Images/walls/wall-2.0.png" type="Texture2D" id=7]
-[ext_resource path="res://Images/floors/floor-1.1.png" type="Texture2D" id=8]
-[ext_resource path="res://Images/floors/1.4.png" type="Texture2D" id=9]
-[ext_resource path="res://Images/floors/floor-1.2.png" type="Texture2D" id=10]
-[ext_resource path="res://Images/floors/floor_1.3.png" type="Texture2D" id=11]
+[ext_resource type="Texture2D" uid="uid://bifyriyko0ap7" path="res://Images/door.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://knpqujhuonj7" path="res://Images/wall.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://dbvxr1ldcw6oj" path="res://Images/exit_door.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://bfw8w1d5nim4n" path="res://Images/floor.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://ci7svrvoqa3p1" path="res://Images/walls/wall-1.0.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://deohtu50ixeo4" path="res://Images/walls/wall-1.3.png" id="6"]
+[ext_resource type="Texture2D" uid="uid://bfuckwl3d3cgu" path="res://Images/walls/wall-2.0.png" id="7"]
+[ext_resource type="Texture2D" uid="uid://45n2m5d4twsh" path="res://Images/floors/floor-1.1.png" id="8"]
+[ext_resource type="Texture2D" uid="uid://mhq64y1whn4v" path="res://Images/floors/1.4.png" id="9"]
+[ext_resource type="Texture2D" uid="uid://beefodlgi350p" path="res://Images/floors/floor-1.2.png" id="10"]
+[ext_resource type="Texture2D" uid="uid://chlkcya7avwj5" path="res://Images/floors/floor_1.3.png" id="11"]
 
-[sub_resource type="OccluderPolygon2D" id=1]
-polygon = PackedVector2Array( 64, 63, 0, 64, 0, 0, 64, 0 )
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_i0bis"]
+polygon = PackedVector2Array(32, 31, -32, 32, -32, -32, 32, -32)
 
-[sub_resource type="ConvexPolygonShape2D" id=2]
-points = PackedVector2Array( 64, 63, 0, 63, 0, 0, 64, 0.127319 )
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_enq7f"]
+polygon = PackedVector2Array(-32, 31, 32, 32, 32, -32, -32, -32)
 
-[sub_resource type="OccluderPolygon2D" id=3]
-polygon = PackedVector2Array( 64, 64, 0, 64, 0, 0, 64, 0 )
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_r5lvc"]
+polygon = PackedVector2Array(32, -31, -32, -32, -32, 32, 32, 32)
 
-[sub_resource type="ConvexPolygonShape2D" id=4]
-points = PackedVector2Array( 0, 0, 64, 0, 64, 64, 0, 64 )
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_q7qop"]
+polygon = PackedVector2Array(-32, -31, 32, -32, 32, 32, -32, 32)
 
-[sub_resource type="NavigationPolygon" id=16]
-vertices = PackedVector2Array( 64, 64, 0, 64, 0, 0, 64, 0 )
-polygons = [ PackedInt32Array( 0, 1, 2, 3 ) ]
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_c2jgy"]
+polygon = PackedVector2Array(31, 32, 32, -32, -32, -32, -32, 32)
 
-[sub_resource type="NavigationPolygon" id=17]
-vertices = PackedVector2Array( 64, 64, 0, 64, 0, 0, 64, 0 )
-polygons = [ PackedInt32Array( 0, 1, 2, 3 ) ]
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_6r50a"]
+polygon = PackedVector2Array(-31, 32, -32, -32, 32, -32, 32, 32)
 
-[sub_resource type="OccluderPolygon2D" id=5]
-polygon = PackedVector2Array( 64, 64, 0, 64, 0, 0, 64, 0 )
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_utp8q"]
+polygon = PackedVector2Array(31, -32, 32, 32, -32, 32, -32, -32)
 
-[sub_resource type="ConvexPolygonShape2D" id=6]
-points = PackedVector2Array( 64, 64, 0, 64, 0, 0.0940971, 64, 0.0940971 )
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_svq6c"]
+polygon = PackedVector2Array(-31, -32, -32, 32, 32, 32, 32, -32)
 
-[sub_resource type="NavigationPolygon" id=7]
-vertices = PackedVector2Array( 64, 64, 0, 64, 0, 0.448822, 64, 0 )
-polygons = [ PackedInt32Array( 0, 1, 2, 3 ) ]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_255l5"]
+resource_name = "wall"
+texture = ExtResource("2")
+texture_region_size = Vector2i(64, 64)
+0:0/next_alternative_id = 8
+0:0/0 = 0
+0:0/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_i0bis")
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(32, 31, -32, 31, -32, -32, 32, -31.87268)
+0:0/1 = 1
+0:0/1/flip_h = true
+0:0/1/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_enq7f")
+0:0/1/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 31, 32, 31, 32, -32, -32, -31.87268)
+0:0/2 = 2
+0:0/2/flip_v = true
+0:0/2/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_r5lvc")
+0:0/2/physics_layer_0/polygon_0/points = PackedVector2Array(32, -31, -32, -31, -32, 32, 32, 31.87268)
+0:0/3 = 3
+0:0/3/flip_h = true
+0:0/3/flip_v = true
+0:0/3/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_q7qop")
+0:0/3/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -31, 32, -31, 32, 32, -32, 31.87268)
+0:0/4 = 4
+0:0/4/transpose = true
+0:0/4/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_c2jgy")
+0:0/4/physics_layer_0/polygon_0/points = PackedVector2Array(31, 32, 31, -32, -32, -32, -31.87268, 32)
+0:0/5 = 5
+0:0/5/flip_h = true
+0:0/5/transpose = true
+0:0/5/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_6r50a")
+0:0/5/physics_layer_0/polygon_0/points = PackedVector2Array(-31, 32, -31, -32, 32, -32, 31.87268, 32)
+0:0/6 = 6
+0:0/6/flip_v = true
+0:0/6/transpose = true
+0:0/6/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_utp8q")
+0:0/6/physics_layer_0/polygon_0/points = PackedVector2Array(31, -32, 31, 32, -32, 32, -31.87268, -32)
+0:0/7 = 7
+0:0/7/flip_h = true
+0:0/7/flip_v = true
+0:0/7/transpose = true
+0:0/7/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_svq6c")
+0:0/7/physics_layer_0/polygon_0/points = PackedVector2Array(-31, -32, -31, 32, 32, 32, 31.87268, -32)
 
-[sub_resource type="OccluderPolygon2D" id=11]
-polygon = PackedVector2Array( 64, 64, 0, 64, 0, 0, 64, 0 )
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_mliqb"]
+polygon = PackedVector2Array(32, 32, -32, 32, -32, -32, 32, -32)
 
-[sub_resource type="ConvexPolygonShape2D" id=8]
-points = PackedVector2Array( 64, 64, 0, 64, 0, 0, 64, 0 )
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_a4mmg"]
+polygon = PackedVector2Array(-32, 32, 32, 32, 32, -32, -32, -32)
 
-[sub_resource type="OccluderPolygon2D" id=12]
-polygon = PackedVector2Array( 64, 64, 0, 64, 0, 0, 64, 0 )
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_cr3vq"]
+polygon = PackedVector2Array(32, -32, -32, -32, -32, 32, 32, 32)
 
-[sub_resource type="ConvexPolygonShape2D" id=9]
-points = PackedVector2Array( 64, 64, 0, 64, 0, 0, 64, 0 )
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_5nhha"]
+polygon = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
 
-[sub_resource type="OccluderPolygon2D" id=13]
-polygon = PackedVector2Array( 0, 0, 64, 0, 64, 64, 0, 64 )
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_ecfne"]
+polygon = PackedVector2Array(32, 32, 32, -32, -32, -32, -32, 32)
 
-[sub_resource type="ConvexPolygonShape2D" id=10]
-points = PackedVector2Array( 64, 64, 0, 64, 0, 0, 64, 0 )
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_y26fm"]
+polygon = PackedVector2Array(-32, 32, -32, -32, 32, -32, 32, 32)
 
-[sub_resource type="NavigationPolygon" id=15]
-vertices = PackedVector2Array( 64, 64, 0, 64, 0, 0, 64, 0 )
-polygons = [ PackedInt32Array( 0, 1, 2, 3 ) ]
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_dfi1s"]
+polygon = PackedVector2Array(32, -32, 32, 32, -32, 32, -32, -32)
 
-[sub_resource type="NavigationPolygon" id=18]
-vertices = PackedVector2Array( 64, 64, 0, 64, 0, 0, 64, 0 )
-polygons = [ PackedInt32Array( 0, 1, 2, 3 ) ]
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_s7n61"]
+polygon = PackedVector2Array(-32, -32, -32, 32, 32, 32, 32, -32)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fgiqd"]
+resource_name = "door"
+texture = ExtResource("1")
+texture_region_size = Vector2i(64, 64)
+0:0/next_alternative_id = 8
+0:0/0 = 0
+0:0/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_mliqb")
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+0:0/1 = 1
+0:0/1/flip_h = true
+0:0/1/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_a4mmg")
+0:0/1/physics_layer_0/polygon_0/points = PackedVector2Array(32, -32, -32, -32, -32, 32, 32, 32)
+0:0/2 = 2
+0:0/2/flip_v = true
+0:0/2/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_cr3vq")
+0:0/2/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 32, 32, 32, 32, -32, -32, -32)
+0:0/3 = 3
+0:0/3/flip_h = true
+0:0/3/flip_v = true
+0:0/3/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_5nhha")
+0:0/3/physics_layer_0/polygon_0/points = PackedVector2Array(32, 32, -32, 32, -32, -32, 32, -32)
+0:0/4 = 4
+0:0/4/transpose = true
+0:0/4/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_ecfne")
+0:0/4/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, -32, 32, 32, 32, 32, -32)
+0:0/5 = 5
+0:0/5/flip_h = true
+0:0/5/transpose = true
+0:0/5/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_y26fm")
+0:0/5/physics_layer_0/polygon_0/points = PackedVector2Array(32, -32, 32, 32, -32, 32, -32, -32)
+0:0/6 = 6
+0:0/6/flip_v = true
+0:0/6/transpose = true
+0:0/6/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_dfi1s")
+0:0/6/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 32, -32, -32, 32, -32, 32, 32)
+0:0/7 = 7
+0:0/7/flip_h = true
+0:0/7/flip_v = true
+0:0/7/transpose = true
+0:0/7/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_s7n61")
+0:0/7/physics_layer_0/polygon_0/points = PackedVector2Array(32, 32, 32, -32, -32, -32, -32, 32)
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_as37y"]
+vertices = PackedVector2Array(32, 32, -32, 32, -32, -32, 32, -32)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_om1wc"]
+vertices = PackedVector2Array(-32, 32, 32, 32, 32, -32, -32, -32)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_kt3tn"]
+vertices = PackedVector2Array(32, -32, -32, -32, -32, 32, 32, 32)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_3vddo"]
+vertices = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_kcmqk"]
+vertices = PackedVector2Array(32, 32, 32, -32, -32, -32, -32, 32)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_6salo"]
+vertices = PackedVector2Array(-32, 32, -32, -32, 32, -32, 32, 32)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_k4ige"]
+vertices = PackedVector2Array(32, -32, 32, 32, -32, 32, -32, -32)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_lv3bm"]
+vertices = PackedVector2Array(-32, -32, -32, 32, 32, 32, 32, -32)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_trlsb"]
+texture = ExtResource("11")
+texture_region_size = Vector2i(64, 64)
+0:0/next_alternative_id = 8
+0:0/0 = 0
+0:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_as37y")
+0:0/1 = 1
+0:0/1/flip_h = true
+0:0/1/navigation_layer_0/polygon = SubResource("NavigationPolygon_om1wc")
+0:0/2 = 2
+0:0/2/flip_v = true
+0:0/2/navigation_layer_0/polygon = SubResource("NavigationPolygon_kt3tn")
+0:0/3 = 3
+0:0/3/flip_h = true
+0:0/3/flip_v = true
+0:0/3/navigation_layer_0/polygon = SubResource("NavigationPolygon_3vddo")
+0:0/4 = 4
+0:0/4/transpose = true
+0:0/4/navigation_layer_0/polygon = SubResource("NavigationPolygon_kcmqk")
+0:0/5 = 5
+0:0/5/flip_h = true
+0:0/5/transpose = true
+0:0/5/navigation_layer_0/polygon = SubResource("NavigationPolygon_6salo")
+0:0/6 = 6
+0:0/6/flip_v = true
+0:0/6/transpose = true
+0:0/6/navigation_layer_0/polygon = SubResource("NavigationPolygon_k4ige")
+0:0/7 = 7
+0:0/7/flip_h = true
+0:0/7/flip_v = true
+0:0/7/transpose = true
+0:0/7/navigation_layer_0/polygon = SubResource("NavigationPolygon_lv3bm")
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_jsglf"]
+polygon = PackedVector2Array(32, 32, -32, 32, -32, -32, 32, -32)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_smmic"]
+polygon = PackedVector2Array(-32, 32, 32, 32, 32, -32, -32, -32)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_n1oha"]
+polygon = PackedVector2Array(32, -32, -32, -32, -32, 32, 32, 32)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_p0x61"]
+polygon = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_c76bm"]
+polygon = PackedVector2Array(32, 32, 32, -32, -32, -32, -32, 32)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_vgxov"]
+polygon = PackedVector2Array(-32, 32, -32, -32, 32, -32, 32, 32)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_k6h6m"]
+polygon = PackedVector2Array(32, -32, 32, 32, -32, 32, -32, -32)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_rtrl2"]
+polygon = PackedVector2Array(-32, -32, -32, 32, 32, 32, 32, -32)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_egakw"]
+resource_name = "exit"
+texture = ExtResource("3")
+texture_region_size = Vector2i(64, 64)
+0:0/next_alternative_id = 8
+0:0/0 = 0
+0:0/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_jsglf")
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(32, 32, -32, 32, -32, -31.905903, 32, -31.905903)
+0:0/1 = 1
+0:0/1/flip_h = true
+0:0/1/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_smmic")
+0:0/1/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 32, 32, 32, 32, -31.905903, -32, -31.905903)
+0:0/2 = 2
+0:0/2/flip_v = true
+0:0/2/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_n1oha")
+0:0/2/physics_layer_0/polygon_0/points = PackedVector2Array(32, -32, -32, -32, -32, 31.905903, 32, 31.905903)
+0:0/3 = 3
+0:0/3/flip_h = true
+0:0/3/flip_v = true
+0:0/3/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_p0x61")
+0:0/3/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 31.905903, -32, 31.905903)
+0:0/4 = 4
+0:0/4/transpose = true
+0:0/4/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_c76bm")
+0:0/4/physics_layer_0/polygon_0/points = PackedVector2Array(32, 32, 32, -32, -31.905903, -32, -31.905903, 32)
+0:0/5 = 5
+0:0/5/flip_h = true
+0:0/5/transpose = true
+0:0/5/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_vgxov")
+0:0/5/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 32, -32, -32, 31.905903, -32, 31.905903, 32)
+0:0/6 = 6
+0:0/6/flip_v = true
+0:0/6/transpose = true
+0:0/6/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_k6h6m")
+0:0/6/physics_layer_0/polygon_0/points = PackedVector2Array(32, -32, 32, 32, -31.905903, 32, -31.905903, -32)
+0:0/7 = 7
+0:0/7/flip_h = true
+0:0/7/flip_v = true
+0:0/7/transpose = true
+0:0/7/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_rtrl2")
+0:0/7/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, -32, 32, 31.905903, 32, 31.905903, -32)
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_k0qr5"]
+vertices = PackedVector2Array(32, 32, -32, 32, -32, -31.551178, 32, -32)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_v2p35"]
+vertices = PackedVector2Array(-32, 32, 32, 32, 32, -31.551178, -32, -32)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_n5a6i"]
+vertices = PackedVector2Array(32, -32, -32, -32, -32, 31.551178, 32, 32)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_62dpc"]
+vertices = PackedVector2Array(-32, -32, 32, -32, 32, 31.551178, -32, 32)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_3h8x4"]
+vertices = PackedVector2Array(32, 32, 32, -32, -31.551178, -32, -32, 32)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_g7wpv"]
+vertices = PackedVector2Array(-32, 32, -32, -32, 31.551178, -32, 32, 32)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_grnkh"]
+vertices = PackedVector2Array(32, -32, 32, 32, -31.551178, 32, -32, -32)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_txfpm"]
+vertices = PackedVector2Array(-32, -32, -32, 32, 31.551178, 32, 32, -32)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lbqwp"]
+texture = ExtResource("4")
+texture_region_size = Vector2i(64, 64)
+0:0/next_alternative_id = 8
+0:0/0 = 0
+0:0/0/z_index = -1
+0:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_k0qr5")
+0:0/1 = 1
+0:0/1/flip_h = true
+0:0/1/z_index = -1
+0:0/1/navigation_layer_0/polygon = SubResource("NavigationPolygon_v2p35")
+0:0/2 = 2
+0:0/2/flip_v = true
+0:0/2/z_index = -1
+0:0/2/navigation_layer_0/polygon = SubResource("NavigationPolygon_n5a6i")
+0:0/3 = 3
+0:0/3/flip_h = true
+0:0/3/flip_v = true
+0:0/3/z_index = -1
+0:0/3/navigation_layer_0/polygon = SubResource("NavigationPolygon_62dpc")
+0:0/4 = 4
+0:0/4/transpose = true
+0:0/4/z_index = -1
+0:0/4/navigation_layer_0/polygon = SubResource("NavigationPolygon_3h8x4")
+0:0/5 = 5
+0:0/5/flip_h = true
+0:0/5/transpose = true
+0:0/5/z_index = -1
+0:0/5/navigation_layer_0/polygon = SubResource("NavigationPolygon_g7wpv")
+0:0/6 = 6
+0:0/6/flip_v = true
+0:0/6/transpose = true
+0:0/6/z_index = -1
+0:0/6/navigation_layer_0/polygon = SubResource("NavigationPolygon_grnkh")
+0:0/7 = 7
+0:0/7/flip_h = true
+0:0/7/flip_v = true
+0:0/7/transpose = true
+0:0/7/z_index = -1
+0:0/7/navigation_layer_0/polygon = SubResource("NavigationPolygon_txfpm")
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_8qrmc"]
+polygon = PackedVector2Array(32, 32, -32, 32, -32, -32, 32, -32)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_uwf2k"]
+polygon = PackedVector2Array(-32, 32, 32, 32, 32, -32, -32, -32)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_0t38l"]
+polygon = PackedVector2Array(32, -32, -32, -32, -32, 32, 32, 32)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_pvsr8"]
+polygon = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_oskkm"]
+polygon = PackedVector2Array(32, 32, 32, -32, -32, -32, -32, 32)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_4mmkw"]
+polygon = PackedVector2Array(-32, 32, -32, -32, 32, -32, 32, 32)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_foknh"]
+polygon = PackedVector2Array(32, -32, 32, 32, -32, 32, -32, -32)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_dg0em"]
+polygon = PackedVector2Array(-32, -32, -32, 32, 32, 32, 32, -32)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_agrsh"]
+texture = ExtResource("5")
+texture_region_size = Vector2i(64, 64)
+0:0/next_alternative_id = 8
+0:0/0 = 0
+0:0/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_8qrmc")
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(32, 32, -32, 32, -32, -32, 32, -32)
+0:0/1 = 1
+0:0/1/flip_h = true
+0:0/1/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_uwf2k")
+0:0/1/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 32, 32, 32, 32, -32, -32, -32)
+0:0/2 = 2
+0:0/2/flip_v = true
+0:0/2/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_0t38l")
+0:0/2/physics_layer_0/polygon_0/points = PackedVector2Array(32, -32, -32, -32, -32, 32, 32, 32)
+0:0/3 = 3
+0:0/3/flip_h = true
+0:0/3/flip_v = true
+0:0/3/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_pvsr8")
+0:0/3/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+0:0/4 = 4
+0:0/4/transpose = true
+0:0/4/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_oskkm")
+0:0/4/physics_layer_0/polygon_0/points = PackedVector2Array(32, 32, 32, -32, -32, -32, -32, 32)
+0:0/5 = 5
+0:0/5/flip_h = true
+0:0/5/transpose = true
+0:0/5/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_4mmkw")
+0:0/5/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 32, -32, -32, 32, -32, 32, 32)
+0:0/6 = 6
+0:0/6/flip_v = true
+0:0/6/transpose = true
+0:0/6/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_foknh")
+0:0/6/physics_layer_0/polygon_0/points = PackedVector2Array(32, -32, 32, 32, -32, 32, -32, -32)
+0:0/7 = 7
+0:0/7/flip_h = true
+0:0/7/flip_v = true
+0:0/7/transpose = true
+0:0/7/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_dg0em")
+0:0/7/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, -32, 32, 32, 32, 32, -32)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_rgw0e"]
+polygon = PackedVector2Array(32, 32, -32, 32, -32, -32, 32, -32)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_ea48t"]
+polygon = PackedVector2Array(-32, 32, 32, 32, 32, -32, -32, -32)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_xrgld"]
+polygon = PackedVector2Array(32, -32, -32, -32, -32, 32, 32, 32)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_1uyy2"]
+polygon = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_bgvox"]
+polygon = PackedVector2Array(32, 32, 32, -32, -32, -32, -32, 32)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_4gxbo"]
+polygon = PackedVector2Array(-32, 32, -32, -32, 32, -32, 32, 32)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_ynh74"]
+polygon = PackedVector2Array(32, -32, 32, 32, -32, 32, -32, -32)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_k8mvw"]
+polygon = PackedVector2Array(-32, -32, -32, 32, 32, 32, 32, -32)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mteus"]
+texture = ExtResource("6")
+texture_region_size = Vector2i(64, 64)
+0:0/next_alternative_id = 8
+0:0/0 = 0
+0:0/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_rgw0e")
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(32, 32, -32, 32, -32, -32, 32, -32)
+0:0/1 = 1
+0:0/1/flip_h = true
+0:0/1/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_ea48t")
+0:0/1/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 32, 32, 32, 32, -32, -32, -32)
+0:0/2 = 2
+0:0/2/flip_v = true
+0:0/2/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_xrgld")
+0:0/2/physics_layer_0/polygon_0/points = PackedVector2Array(32, -32, -32, -32, -32, 32, 32, 32)
+0:0/3 = 3
+0:0/3/flip_h = true
+0:0/3/flip_v = true
+0:0/3/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_1uyy2")
+0:0/3/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+0:0/4 = 4
+0:0/4/transpose = true
+0:0/4/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_bgvox")
+0:0/4/physics_layer_0/polygon_0/points = PackedVector2Array(32, 32, 32, -32, -32, -32, -32, 32)
+0:0/5 = 5
+0:0/5/flip_h = true
+0:0/5/transpose = true
+0:0/5/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_4gxbo")
+0:0/5/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 32, -32, -32, 32, -32, 32, 32)
+0:0/6 = 6
+0:0/6/flip_v = true
+0:0/6/transpose = true
+0:0/6/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_ynh74")
+0:0/6/physics_layer_0/polygon_0/points = PackedVector2Array(32, -32, 32, 32, -32, 32, -32, -32)
+0:0/7 = 7
+0:0/7/flip_h = true
+0:0/7/flip_v = true
+0:0/7/transpose = true
+0:0/7/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_k8mvw")
+0:0/7/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, -32, 32, 32, 32, 32, -32)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_7tomh"]
+polygon = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_p6hxe"]
+polygon = PackedVector2Array(32, -32, -32, -32, -32, 32, 32, 32)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_bavm5"]
+polygon = PackedVector2Array(-32, 32, 32, 32, 32, -32, -32, -32)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_kusta"]
+polygon = PackedVector2Array(32, 32, -32, 32, -32, -32, 32, -32)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_qnx5n"]
+polygon = PackedVector2Array(-32, -32, -32, 32, 32, 32, 32, -32)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_xw2m8"]
+polygon = PackedVector2Array(32, -32, 32, 32, -32, 32, -32, -32)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_bcwjl"]
+polygon = PackedVector2Array(-32, 32, -32, -32, 32, -32, 32, 32)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_nniyw"]
+polygon = PackedVector2Array(32, 32, 32, -32, -32, -32, -32, 32)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cdbsk"]
+texture = ExtResource("7")
+texture_region_size = Vector2i(64, 64)
+0:0/next_alternative_id = 8
+0:0/0 = 0
+0:0/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_7tomh")
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(32, 32, -32, 32, -32, -32, 32, -32)
+0:0/1 = 1
+0:0/1/flip_h = true
+0:0/1/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_p6hxe")
+0:0/1/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 32, 32, 32, 32, -32, -32, -32)
+0:0/2 = 2
+0:0/2/flip_v = true
+0:0/2/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_bavm5")
+0:0/2/physics_layer_0/polygon_0/points = PackedVector2Array(32, -32, -32, -32, -32, 32, 32, 32)
+0:0/3 = 3
+0:0/3/flip_h = true
+0:0/3/flip_v = true
+0:0/3/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_kusta")
+0:0/3/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+0:0/4 = 4
+0:0/4/transpose = true
+0:0/4/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_qnx5n")
+0:0/4/physics_layer_0/polygon_0/points = PackedVector2Array(32, 32, 32, -32, -32, -32, -32, 32)
+0:0/5 = 5
+0:0/5/flip_h = true
+0:0/5/transpose = true
+0:0/5/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_xw2m8")
+0:0/5/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 32, -32, -32, 32, -32, 32, 32)
+0:0/6 = 6
+0:0/6/flip_v = true
+0:0/6/transpose = true
+0:0/6/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_bcwjl")
+0:0/6/physics_layer_0/polygon_0/points = PackedVector2Array(32, -32, 32, 32, -32, 32, -32, -32)
+0:0/7 = 7
+0:0/7/flip_h = true
+0:0/7/flip_v = true
+0:0/7/transpose = true
+0:0/7/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_nniyw")
+0:0/7/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, -32, 32, 32, 32, 32, -32)
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_j57bk"]
+vertices = PackedVector2Array(32, 32, -32, 32, -32, -32, 32, -32)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_6hpp3"]
+vertices = PackedVector2Array(-32, 32, 32, 32, 32, -32, -32, -32)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_m3vvg"]
+vertices = PackedVector2Array(32, -32, -32, -32, -32, 32, 32, 32)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_qferk"]
+vertices = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_f47f7"]
+vertices = PackedVector2Array(32, 32, 32, -32, -32, -32, -32, 32)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_kwnvf"]
+vertices = PackedVector2Array(-32, 32, -32, -32, 32, -32, 32, 32)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_uo3cx"]
+vertices = PackedVector2Array(32, -32, 32, 32, -32, 32, -32, -32)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_hpbub"]
+vertices = PackedVector2Array(-32, -32, -32, 32, 32, 32, 32, -32)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_o8q6j"]
+texture = ExtResource("9")
+texture_region_size = Vector2i(64, 64)
+0:0/next_alternative_id = 8
+0:0/0 = 0
+0:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_j57bk")
+0:0/1 = 1
+0:0/1/flip_h = true
+0:0/1/navigation_layer_0/polygon = SubResource("NavigationPolygon_6hpp3")
+0:0/2 = 2
+0:0/2/flip_v = true
+0:0/2/navigation_layer_0/polygon = SubResource("NavigationPolygon_m3vvg")
+0:0/3 = 3
+0:0/3/flip_h = true
+0:0/3/flip_v = true
+0:0/3/navigation_layer_0/polygon = SubResource("NavigationPolygon_qferk")
+0:0/4 = 4
+0:0/4/transpose = true
+0:0/4/navigation_layer_0/polygon = SubResource("NavigationPolygon_f47f7")
+0:0/5 = 5
+0:0/5/flip_h = true
+0:0/5/transpose = true
+0:0/5/navigation_layer_0/polygon = SubResource("NavigationPolygon_kwnvf")
+0:0/6 = 6
+0:0/6/flip_v = true
+0:0/6/transpose = true
+0:0/6/navigation_layer_0/polygon = SubResource("NavigationPolygon_uo3cx")
+0:0/7 = 7
+0:0/7/flip_h = true
+0:0/7/flip_v = true
+0:0/7/transpose = true
+0:0/7/navigation_layer_0/polygon = SubResource("NavigationPolygon_hpbub")
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_4m3d5"]
+vertices = PackedVector2Array(32, 32, -32, 32, -32, -32, 32, -32)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_bfhmm"]
+vertices = PackedVector2Array(-32, 32, 32, 32, 32, -32, -32, -32)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_5teag"]
+vertices = PackedVector2Array(32, -32, -32, -32, -32, 32, 32, 32)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_h8bhh"]
+vertices = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_rnmfc"]
+vertices = PackedVector2Array(32, 32, 32, -32, -32, -32, -32, 32)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_j8s0h"]
+vertices = PackedVector2Array(-32, 32, -32, -32, 32, -32, 32, 32)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_1256n"]
+vertices = PackedVector2Array(32, -32, 32, 32, -32, 32, -32, -32)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_s2ss0"]
+vertices = PackedVector2Array(-32, -32, -32, 32, 32, 32, 32, -32)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_e57br"]
+texture = ExtResource("8")
+texture_region_size = Vector2i(64, 64)
+0:0/next_alternative_id = 8
+0:0/0 = 0
+0:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_4m3d5")
+0:0/1 = 1
+0:0/1/flip_h = true
+0:0/1/navigation_layer_0/polygon = SubResource("NavigationPolygon_bfhmm")
+0:0/2 = 2
+0:0/2/flip_v = true
+0:0/2/navigation_layer_0/polygon = SubResource("NavigationPolygon_5teag")
+0:0/3 = 3
+0:0/3/flip_h = true
+0:0/3/flip_v = true
+0:0/3/navigation_layer_0/polygon = SubResource("NavigationPolygon_h8bhh")
+0:0/4 = 4
+0:0/4/transpose = true
+0:0/4/navigation_layer_0/polygon = SubResource("NavigationPolygon_rnmfc")
+0:0/5 = 5
+0:0/5/flip_h = true
+0:0/5/transpose = true
+0:0/5/navigation_layer_0/polygon = SubResource("NavigationPolygon_j8s0h")
+0:0/6 = 6
+0:0/6/flip_v = true
+0:0/6/transpose = true
+0:0/6/navigation_layer_0/polygon = SubResource("NavigationPolygon_1256n")
+0:0/7 = 7
+0:0/7/flip_h = true
+0:0/7/flip_v = true
+0:0/7/transpose = true
+0:0/7/navigation_layer_0/polygon = SubResource("NavigationPolygon_s2ss0")
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_kgrqh"]
+vertices = PackedVector2Array(32, 32, -32, 32, -32, -32, 32, -32)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_1w8ob"]
+vertices = PackedVector2Array(-32, 32, 32, 32, 32, -32, -32, -32)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_t32pa"]
+vertices = PackedVector2Array(32, -32, -32, -32, -32, 32, 32, 32)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_au3ux"]
+vertices = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_cj0a5"]
+vertices = PackedVector2Array(32, 32, 32, -32, -32, -32, -32, 32)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_xgm65"]
+vertices = PackedVector2Array(-32, 32, -32, -32, 32, -32, 32, 32)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_4otl2"]
+vertices = PackedVector2Array(32, -32, 32, 32, -32, 32, -32, -32)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_ufyko"]
+vertices = PackedVector2Array(-32, -32, -32, 32, 32, 32, 32, -32)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fdaud"]
+texture = ExtResource("10")
+texture_region_size = Vector2i(64, 64)
+0:0/next_alternative_id = 8
+0:0/0 = 0
+0:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_kgrqh")
+0:0/1 = 1
+0:0/1/flip_h = true
+0:0/1/navigation_layer_0/polygon = SubResource("NavigationPolygon_1w8ob")
+0:0/2 = 2
+0:0/2/flip_v = true
+0:0/2/navigation_layer_0/polygon = SubResource("NavigationPolygon_t32pa")
+0:0/3 = 3
+0:0/3/flip_h = true
+0:0/3/flip_v = true
+0:0/3/navigation_layer_0/polygon = SubResource("NavigationPolygon_au3ux")
+0:0/4 = 4
+0:0/4/transpose = true
+0:0/4/navigation_layer_0/polygon = SubResource("NavigationPolygon_cj0a5")
+0:0/5 = 5
+0:0/5/flip_h = true
+0:0/5/transpose = true
+0:0/5/navigation_layer_0/polygon = SubResource("NavigationPolygon_xgm65")
+0:0/6 = 6
+0:0/6/flip_v = true
+0:0/6/transpose = true
+0:0/6/navigation_layer_0/polygon = SubResource("NavigationPolygon_4otl2")
+0:0/7 = 7
+0:0/7/flip_h = true
+0:0/7/flip_v = true
+0:0/7/transpose = true
+0:0/7/navigation_layer_0/polygon = SubResource("NavigationPolygon_ufyko")
 
 [resource]
-0/name = "wall"
-0/texture = ExtResource( 2 )
-0/tex_offset = Vector2( 0, 0 )
-0/modulate = Color( 1, 1, 1, 1 )
-0/region = Rect2( 0, 0, 64, 64 )
-0/tile_mode = 0
-0/occluder_offset = Vector2( 0, 0 )
-0/occluder = SubResource( 1 )
-0/navigation_offset = Vector2( 0, 0 )
-0/shape_offset = Vector2( 0, 0 )
-0/shape_transform = Transform2D( 1, 0, 0, 1, 0, 0 )
-0/shape = SubResource( 2 )
-0/shape_one_way = false
-0/shape_one_way_margin = 1.0
-0/shapes = [ {
-"autotile_coord": Vector2( 0, 0 ),
-"one_way": false,
-"one_way_margin": 1.0,
-"shape": SubResource( 2 ),
-"shape_transform": Transform2D( 1, 0, 0, 1, 0, 0 )
-} ]
-0/z_index = 0
-1/name = "door"
-1/texture = ExtResource( 1 )
-1/tex_offset = Vector2( 0, 0 )
-1/modulate = Color( 1, 1, 1, 1 )
-1/region = Rect2( 0, 0, 64, 64 )
-1/tile_mode = 0
-1/occluder_offset = Vector2( 0, 0 )
-1/occluder = SubResource( 3 )
-1/navigation_offset = Vector2( 0, 0 )
-1/shape_offset = Vector2( 0, 0 )
-1/shape_transform = Transform2D( 1, 0, 0, 1, 0, 0 )
-1/shape = SubResource( 4 )
-1/shape_one_way = false
-1/shape_one_way_margin = 1.0
-1/shapes = [ {
-"autotile_coord": Vector2( 0, 0 ),
-"one_way": false,
-"one_way_margin": 1.0,
-"shape": SubResource( 4 ),
-"shape_transform": Transform2D( 1, 0, 0, 1, 0, 0 )
-} ]
-1/z_index = 0
-2/name = "exit"
-2/texture = ExtResource( 3 )
-2/tex_offset = Vector2( 0, 0 )
-2/modulate = Color( 1, 1, 1, 1 )
-2/region = Rect2( 0, 0, 64, 64 )
-2/tile_mode = 0
-2/occluder_offset = Vector2( 0, 0 )
-2/occluder = SubResource( 5 )
-2/navigation_offset = Vector2( 0, 0 )
-2/shape_offset = Vector2( 0, 0 )
-2/shape_transform = Transform2D( 1, 0, 0, 1, 0, 0 )
-2/shape = SubResource( 6 )
-2/shape_one_way = false
-2/shape_one_way_margin = 1.0
-2/shapes = [ {
-"autotile_coord": Vector2( 0, 0 ),
-"one_way": false,
-"one_way_margin": 1.0,
-"shape": SubResource( 6 ),
-"shape_transform": Transform2D( 1, 0, 0, 1, 0, 0 )
-} ]
-2/z_index = 0
-3/name = "floor"
-3/texture = ExtResource( 4 )
-3/tex_offset = Vector2( 0, 0 )
-3/modulate = Color( 1, 1, 1, 1 )
-3/region = Rect2( 0, 0, 64, 64 )
-3/tile_mode = 0
-3/occluder_offset = Vector2( 0, 0 )
-3/navigation_offset = Vector2( 0, 0 )
-3/navigation = SubResource( 7 )
-3/shape_offset = Vector2( 0, 0 )
-3/shape_transform = Transform2D( 1, 0, 0, 1, 0, 0 )
-3/shape_one_way = false
-3/shape_one_way_margin = 0.0
-3/shapes = [  ]
-3/z_index = -1
-4/name = "wall-1.0.png 4"
-4/texture = ExtResource( 5 )
-4/tex_offset = Vector2( 0, 0 )
-4/modulate = Color( 1, 1, 1, 1 )
-4/region = Rect2( 0, 0, 64, 64 )
-4/tile_mode = 0
-4/occluder_offset = Vector2( 0, 0 )
-4/occluder = SubResource( 11 )
-4/navigation_offset = Vector2( 0, 0 )
-4/shape_offset = Vector2( 0, 0 )
-4/shape_transform = Transform2D( 1, 0, 0, 1, 0, 0 )
-4/shape = SubResource( 8 )
-4/shape_one_way = false
-4/shape_one_way_margin = 1.0
-4/shapes = [ {
-"autotile_coord": Vector2( 0, 0 ),
-"one_way": false,
-"one_way_margin": 1.0,
-"shape": SubResource( 8 ),
-"shape_transform": Transform2D( 1, 0, 0, 1, 0, 0 )
-} ]
-4/z_index = 0
-5/name = "wall-1.3.png 5"
-5/texture = ExtResource( 6 )
-5/tex_offset = Vector2( 0, 0 )
-5/modulate = Color( 1, 1, 1, 1 )
-5/region = Rect2( 0, 0, 64, 64 )
-5/tile_mode = 0
-5/occluder_offset = Vector2( 0, 0 )
-5/occluder = SubResource( 12 )
-5/navigation_offset = Vector2( 0, 0 )
-5/shape_offset = Vector2( 0, 0 )
-5/shape_transform = Transform2D( 1, 0, 0, 1, 0, 0 )
-5/shape = SubResource( 9 )
-5/shape_one_way = false
-5/shape_one_way_margin = 1.0
-5/shapes = [ {
-"autotile_coord": Vector2( 0, 0 ),
-"one_way": false,
-"one_way_margin": 1.0,
-"shape": SubResource( 9 ),
-"shape_transform": Transform2D( 1, 0, 0, 1, 0, 0 )
-} ]
-5/z_index = 0
-6/name = "wall-2.0.png 6"
-6/texture = ExtResource( 7 )
-6/tex_offset = Vector2( 0, 0 )
-6/modulate = Color( 1, 1, 1, 1 )
-6/region = Rect2( 0, 0, 64, 64 )
-6/tile_mode = 0
-6/occluder_offset = Vector2( 0, 0 )
-6/occluder = SubResource( 13 )
-6/navigation_offset = Vector2( 0, 0 )
-6/shape_offset = Vector2( 0, 0 )
-6/shape_transform = Transform2D( 1, 0, 0, 1, 0, 0 )
-6/shape = SubResource( 10 )
-6/shape_one_way = false
-6/shape_one_way_margin = 1.0
-6/shapes = [ {
-"autotile_coord": Vector2( 0, 0 ),
-"one_way": false,
-"one_way_margin": 1.0,
-"shape": SubResource( 10 ),
-"shape_transform": Transform2D( 1, 0, 0, 1, 0, 0 )
-} ]
-6/z_index = 0
-8/name = "1.4.png 8"
-8/texture = ExtResource( 9 )
-8/tex_offset = Vector2( 0, 0 )
-8/modulate = Color( 1, 1, 1, 1 )
-8/region = Rect2( 0, 0, 64, 64 )
-8/tile_mode = 0
-8/occluder_offset = Vector2( 0, 0 )
-8/navigation_offset = Vector2( 0, 0 )
-8/navigation = SubResource( 15 )
-8/shape_offset = Vector2( 0, 0 )
-8/shape_transform = Transform2D( 1, 0, 0, 1, 0, 0 )
-8/shape_one_way = false
-8/shape_one_way_margin = 0.0
-8/shapes = [  ]
-8/z_index = 0
-9/name = "floor-1.1.png 9"
-9/texture = ExtResource( 8 )
-9/tex_offset = Vector2( 0, 0 )
-9/modulate = Color( 1, 1, 1, 1 )
-9/region = Rect2( 0, 0, 64, 64 )
-9/tile_mode = 0
-9/occluder_offset = Vector2( 0, 0 )
-9/navigation_offset = Vector2( 0, 0 )
-9/navigation = SubResource( 18 )
-9/shape_offset = Vector2( 0, 0 )
-9/shape_transform = Transform2D( 1, 0, 0, 1, 0, 0 )
-9/shape_one_way = false
-9/shape_one_way_margin = 0.0
-9/shapes = [  ]
-9/z_index = 0
-10/name = "floor-1.2.png 10"
-10/texture = ExtResource( 10 )
-10/tex_offset = Vector2( 0, 0 )
-10/modulate = Color( 1, 1, 1, 1 )
-10/region = Rect2( 0, 0, 64, 64 )
-10/tile_mode = 0
-10/occluder_offset = Vector2( 0, 0 )
-10/navigation_offset = Vector2( 0, 0 )
-10/navigation = SubResource( 16 )
-10/shape_offset = Vector2( 0, 0 )
-10/shape_transform = Transform2D( 1, 0, 0, 1, 0, 0 )
-10/shape_one_way = false
-10/shape_one_way_margin = 0.0
-10/shapes = [  ]
-10/z_index = 0
-11/name = "floor_1.3.png 11"
-11/texture = ExtResource( 11 )
-11/tex_offset = Vector2( 0, 0 )
-11/modulate = Color( 1, 1, 1, 1 )
-11/region = Rect2( 0, 0, 64, 64 )
-11/tile_mode = 0
-11/occluder_offset = Vector2( 0, 0 )
-11/navigation_offset = Vector2( 0, 0 )
-11/navigation = SubResource( 17 )
-11/shape_offset = Vector2( 0, 0 )
-11/shape_transform = Transform2D( 1, 0, 0, 1, 0, 0 )
-11/shape_one_way = false
-11/shape_one_way_margin = 0.0
-11/shapes = [  ]
-11/z_index = 0
+tile_size = Vector2i(64, 64)
+occlusion_layer_0/light_mask = 1
+physics_layer_0/collision_layer = 1
+navigation_layer_0/layers = 1
+custom_data_layer_0/name = "name"
+custom_data_layer_0/type = 4
+sources/0 = SubResource("TileSetAtlasSource_255l5")
+sources/1 = SubResource("TileSetAtlasSource_fgiqd")
+sources/2 = SubResource("TileSetAtlasSource_egakw")
+sources/3 = SubResource("TileSetAtlasSource_lbqwp")
+sources/4 = SubResource("TileSetAtlasSource_agrsh")
+sources/5 = SubResource("TileSetAtlasSource_mteus")
+sources/6 = SubResource("TileSetAtlasSource_cdbsk")
+sources/7 = SubResource("TileSetAtlasSource_o8q6j")
+sources/8 = SubResource("TileSetAtlasSource_e57br")
+sources/9 = SubResource("TileSetAtlasSource_fdaud")
+sources/10 = SubResource("TileSetAtlasSource_trlsb")

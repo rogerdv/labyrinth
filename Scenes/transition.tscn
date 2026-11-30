@@ -1,24 +1,23 @@
-[gd_scene load_steps=9 format=2]
+[gd_scene format=3]
 
-[ext_resource path="res://Scripts/UI/TransitionUI.gd" type="Script" id=1]
-[ext_resource path="res://UI/lab_theme.tres" type="Theme" id=2]
-[ext_resource path="res://Images/progress_bar/bar_under.png" type="Texture2D" id=3]
-[ext_resource path="res://Images/progress_bar/animated_bar.tres" type="Texture2D" id=4]
-[ext_resource path="res://Sounds/sfx_sounds_Blip7.wav" type="AudioStream" id=5]
-[ext_resource path="res://Scripts/UI/focus_control.gd" type="Script" id=6]
-[ext_resource path="res://Images/laberinto.png" type="Texture2D" id=7]
-[ext_resource path="res://Images/ignorance_room.png" type="Texture2D" id=8]
+[ext_resource type="Script" path="res://Scripts/UI/TransitionUI.gd" id="1"]
+[ext_resource type="Theme" path="res://UI/lab_theme.tres" id="2"]
+[ext_resource type="Texture2D" path="res://Images/progress_bar/bar_under.png" id="3"]
+[ext_resource type="Texture2D" path="res://Images/progress_bar/animated_bar.tres" id="4"]
+[ext_resource type="AudioStream" path="res://Sounds/sfx_sounds_Blip7.wav" id="5"]
+[ext_resource type="Script" path="res://Scripts/UI/focus_control.gd" id="6"]
+[ext_resource type="Texture2D" path="res://Images/laberinto.png" id="7"]
+[ext_resource type="Texture2D" path="res://Images/ignorance_room.png" id="8"]
 
-[node name="Control" type="Control"]
+[node name="Control" type="Control" unique_id=13444319]
+layout_mode = 3
+anchors_preset = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
-script = ExtResource( 1 )
-__meta__ = {
-"_edit_use_anchors_": false,
-"_edit_vertical_guides_": [ 428.88 ]
-}
+script = ExtResource("1")
 
-[node name="Button" type="Button" parent="."]
+[node name="Button" type="Button" parent="." unique_id=172209834]
+layout_mode = 0
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
@@ -27,14 +26,12 @@ offset_left = -78.0
 offset_top = -67.0
 offset_right = 81.51
 offset_bottom = -18.8
-theme = ExtResource( 2 )
+theme = ExtResource("2")
 text = "tap"
-script = ExtResource( 6 )
-__meta__ = {
-"_edit_use_anchors_": false
-}
+script = ExtResource("6")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="."]
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=691965585]
+layout_mode = 0
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
@@ -45,24 +42,20 @@ offset_right = 96.0
 offset_bottom = 116.0
 theme_override_constants/separation = 4
 
-[node name="Label" type="Label" parent="HBoxContainer"]
-offset_top = 2.0
-offset_right = 56.0
-offset_bottom = 29.0
-theme = ExtResource( 2 )
+[node name="Label" type="Label" parent="HBoxContainer" unique_id=1028206966]
+layout_mode = 2
+theme = ExtResource("2")
 text = "totalsc"
-align = 1
-valign = 1
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="val" type="Label" parent="HBoxContainer"]
-offset_left = 60.0
-offset_top = 2.0
-offset_right = 65.0
-offset_bottom = 29.0
-theme = ExtResource( 2 )
+[node name="val" type="Label" parent="HBoxContainer" unique_id=1123877591]
+layout_mode = 2
+theme = ExtResource("2")
 text = ":"
 
-[node name="TextureProgressBar" type="TextureProgressBar" parent="."]
+[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=1107908805]
+layout_mode = 0
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
@@ -72,18 +65,16 @@ offset_top = 126.0
 offset_right = 211.0
 offset_bottom = 159.0
 value = 100.0
-texture_under = ExtResource( 3 )
-texture_progress = ExtResource( 4 )
 nine_patch_stretch = true
-__meta__ = {
-"_edit_use_anchors_": false
-}
+texture_under = ExtResource("3")
+texture_progress = ExtResource("4")
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
-stream = ExtResource( 5 )
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1711761724]
+stream = ExtResource("5")
 volume_db = -4.0
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1507418197]
+layout_mode = 0
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
@@ -94,166 +85,119 @@ offset_right = 217.0
 offset_bottom = 91.0
 theme_override_constants/margin_top = 5
 
-[node name="levels" type="GridContainer" parent="MarginContainer"]
-offset_top = 5.0
-offset_right = 434.0
-offset_bottom = 240.0
-theme_override_constants/v_separation = 5
+[node name="levels" type="GridContainer" parent="MarginContainer" unique_id=122791700]
+layout_mode = 2
 theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 5
 columns = 6
 
-[node name="01" type="TextureRect" parent="MarginContainer/levels"]
-offset_right = 64.0
-offset_bottom = 64.0
-custom_minimum_size = Vector2( 64, 64 )
-texture = ExtResource( 7 )
-expand = true
+[node name="01" type="TextureRect" parent="MarginContainer/levels" unique_id=1590209065]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("7")
+expand_mode = 1
 
-[node name="02" type="TextureRect" parent="MarginContainer/levels"]
-offset_left = 74.0
-offset_right = 138.0
-offset_bottom = 64.0
-custom_minimum_size = Vector2( 64, 64 )
-texture = ExtResource( 7 )
-expand = true
+[node name="02" type="TextureRect" parent="MarginContainer/levels" unique_id=589297403]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("7")
+expand_mode = 1
 
-[node name="03" type="TextureRect" parent="MarginContainer/levels"]
-offset_left = 148.0
-offset_right = 212.0
-offset_bottom = 64.0
-custom_minimum_size = Vector2( 64, 64 )
-texture = ExtResource( 7 )
-expand = true
+[node name="03" type="TextureRect" parent="MarginContainer/levels" unique_id=1735813642]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("7")
+expand_mode = 1
 
-[node name="04" type="TextureRect" parent="MarginContainer/levels"]
-offset_left = 222.0
-offset_right = 286.0
-offset_bottom = 64.0
-custom_minimum_size = Vector2( 64, 64 )
-texture = ExtResource( 7 )
-expand = true
+[node name="04" type="TextureRect" parent="MarginContainer/levels" unique_id=1175802132]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("7")
+expand_mode = 1
 
-[node name="05" type="TextureRect" parent="MarginContainer/levels"]
-offset_left = 296.0
-offset_right = 360.0
-offset_bottom = 64.0
-custom_minimum_size = Vector2( 64, 64 )
-texture = ExtResource( 7 )
-expand = true
+[node name="05" type="TextureRect" parent="MarginContainer/levels" unique_id=952001632]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("7")
+expand_mode = 1
 
-[node name="06" type="TextureRect" parent="MarginContainer/levels"]
-offset_left = 370.0
-offset_right = 434.0
-offset_bottom = 64.0
-custom_minimum_size = Vector2( 64, 64 )
-texture = ExtResource( 7 )
-expand = true
+[node name="06" type="TextureRect" parent="MarginContainer/levels" unique_id=2054589210]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("7")
+expand_mode = 1
 
-[node name="07" type="TextureRect" parent="MarginContainer/levels"]
-offset_top = 69.0
-offset_right = 64.0
-offset_bottom = 133.0
-custom_minimum_size = Vector2( 64, 64 )
-texture = ExtResource( 7 )
-expand = true
+[node name="07" type="TextureRect" parent="MarginContainer/levels" unique_id=1883229856]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("7")
+expand_mode = 1
 
-[node name="08" type="TextureRect" parent="MarginContainer/levels"]
-offset_left = 74.0
-offset_top = 69.0
-offset_right = 138.0
-offset_bottom = 133.0
-custom_minimum_size = Vector2( 64, 64 )
-texture = ExtResource( 7 )
-expand = true
+[node name="08" type="TextureRect" parent="MarginContainer/levels" unique_id=46595475]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("7")
+expand_mode = 1
 
-[node name="09" type="TextureRect" parent="MarginContainer/levels"]
-offset_left = 148.0
-offset_top = 69.0
-offset_right = 212.0
-offset_bottom = 133.0
-custom_minimum_size = Vector2( 64, 64 )
-texture = ExtResource( 7 )
-expand = true
+[node name="09" type="TextureRect" parent="MarginContainer/levels" unique_id=1019202993]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("7")
+expand_mode = 1
 
-[node name="10" type="TextureRect" parent="MarginContainer/levels"]
-offset_left = 222.0
-offset_top = 69.0
-offset_right = 286.0
-offset_bottom = 133.0
-custom_minimum_size = Vector2( 64, 64 )
-texture = ExtResource( 7 )
-expand = true
+[node name="10" type="TextureRect" parent="MarginContainer/levels" unique_id=957411588]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("7")
+expand_mode = 1
 
-[node name="11" type="TextureRect" parent="MarginContainer/levels"]
-offset_left = 296.0
-offset_top = 69.0
-offset_right = 360.0
-offset_bottom = 133.0
-custom_minimum_size = Vector2( 64, 64 )
-texture = ExtResource( 7 )
-expand = true
+[node name="11" type="TextureRect" parent="MarginContainer/levels" unique_id=825514160]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("7")
+expand_mode = 1
 
-[node name="12" type="TextureRect" parent="MarginContainer/levels"]
-offset_left = 370.0
-offset_top = 69.0
-offset_right = 434.0
-offset_bottom = 133.0
-custom_minimum_size = Vector2( 64, 64 )
-texture = ExtResource( 7 )
-expand = true
+[node name="12" type="TextureRect" parent="MarginContainer/levels" unique_id=1418293098]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("7")
+expand_mode = 1
 
-[node name="13" type="TextureRect" parent="MarginContainer/levels"]
-offset_top = 138.0
-offset_right = 64.0
-offset_bottom = 202.0
-custom_minimum_size = Vector2( 64, 64 )
-texture = ExtResource( 7 )
-expand = true
+[node name="13" type="TextureRect" parent="MarginContainer/levels" unique_id=1588232427]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("7")
+expand_mode = 1
 
-[node name="14" type="TextureRect" parent="MarginContainer/levels"]
-offset_left = 74.0
-offset_top = 138.0
-offset_right = 138.0
-offset_bottom = 202.0
-custom_minimum_size = Vector2( 64, 64 )
-texture = ExtResource( 7 )
-expand = true
+[node name="14" type="TextureRect" parent="MarginContainer/levels" unique_id=1860262598]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("7")
+expand_mode = 1
 
-[node name="15" type="TextureRect" parent="MarginContainer/levels"]
-offset_left = 148.0
-offset_top = 138.0
-offset_right = 212.0
-offset_bottom = 202.0
-custom_minimum_size = Vector2( 64, 64 )
-texture = ExtResource( 7 )
-expand = true
+[node name="15" type="TextureRect" parent="MarginContainer/levels" unique_id=1598916137]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("7")
+expand_mode = 1
 
-[node name="16" type="TextureRect" parent="MarginContainer/levels"]
-offset_left = 222.0
-offset_top = 138.0
-offset_right = 286.0
-offset_bottom = 202.0
-custom_minimum_size = Vector2( 64, 64 )
-texture = ExtResource( 7 )
-expand = true
+[node name="16" type="TextureRect" parent="MarginContainer/levels" unique_id=366489117]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("7")
+expand_mode = 1
 
-[node name="17" type="TextureRect" parent="MarginContainer/levels"]
-offset_left = 296.0
-offset_top = 138.0
-offset_right = 360.0
-offset_bottom = 202.0
-custom_minimum_size = Vector2( 64, 64 )
-texture = ExtResource( 7 )
-expand = true
+[node name="17" type="TextureRect" parent="MarginContainer/levels" unique_id=2023376731]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("7")
+expand_mode = 1
 
-[node name="18" type="TextureRect" parent="MarginContainer/levels"]
-offset_left = 370.0
-offset_top = 138.0
-offset_right = 434.0
-offset_bottom = 202.0
-custom_minimum_size = Vector2( 64, 64 )
-texture = ExtResource( 8 )
-expand = true
+[node name="18" type="TextureRect" parent="MarginContainer/levels" unique_id=686788359]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("8")
+expand_mode = 1
 stretch_mode = 4
 
 [connection signal="pressed" from="Button" to="." method="_on_Button_pressed"]

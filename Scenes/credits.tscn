@@ -1,96 +1,81 @@
-[gd_scene load_steps=7 format=2]
+[gd_scene format=3]
 
-[ext_resource path="res://UI/ale_regular_med.tres" type="FontFile" id=1]
-[ext_resource path="res://UI/ale_title.tres" type="FontFile" id=2]
-[ext_resource path="res://Scripts/UI/creditsUI.gd" type="Script" id=3]
-[ext_resource path="res://UI/buttonstyle_normal.tres" type="StyleBox" id=4]
-[ext_resource path="res://UI/buttonstyle_pressed.tres" type="StyleBox" id=5]
-[ext_resource path="res://UI/lab_theme.tres" type="Theme" id=6]
+[ext_resource type="FontFile" path="res://UI/ale_regular_med.tres" id="1"]
+[ext_resource type="FontFile" path="res://UI/ale_title.tres" id="2"]
+[ext_resource type="Script" path="res://Scripts/UI/creditsUI.gd" id="3"]
+[ext_resource type="StyleBox" path="res://UI/buttonstyle_normal.tres" id="4"]
+[ext_resource type="StyleBox" path="res://UI/buttonstyle_pressed.tres" id="5"]
+[ext_resource type="Theme" path="res://UI/lab_theme.tres" id="6"]
 
-[node name="Control" type="Control"]
+[node name="Control" type="Control" unique_id=857547889]
+layout_mode = 3
+anchors_preset = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
-script = ExtResource( 3 )
+script = ExtResource("3")
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=634121338]
+layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_top = 10
 theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 10
-__meta__ = {
-"_edit_use_anchors_": false
-}
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
-offset_left = 20.0
-offset_top = 10.0
-offset_right = 834.0
-offset_bottom = 470.0
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=2048526296]
+layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer"]
-offset_right = 814.0
-offset_bottom = 32.0
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=483800464]
+layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 2
-theme_override_fonts/font = ExtResource( 2 )
+theme_override_fonts/font = ExtResource("2")
 text = "title"
-align = 1
+horizontal_alignment = 1
 
-[node name="origin" type="Label" parent="MarginContainer/VBoxContainer"]
-offset_top = 86.0
-offset_right = 814.0
-offset_bottom = 118.0
+[node name="origin" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1965717687]
+layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 2
-theme = ExtResource( 6 )
-theme_override_fonts/font = ExtResource( 1 )
+theme = ExtResource("6")
+theme_override_fonts/font = ExtResource("1")
 text = "original2"
-align = 1
+horizontal_alignment = 1
 
-[node name="programmer" type="Label" parent="MarginContainer/VBoxContainer"]
-offset_top = 172.0
-offset_right = 814.0
-offset_bottom = 204.0
+[node name="programmer" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1843782594]
+layout_mode = 2
 size_flags_vertical = 2
-theme = ExtResource( 6 )
-theme_override_fonts/font = ExtResource( 1 )
+theme = ExtResource("6")
+theme_override_fonts/font = ExtResource("1")
 text = "program"
-align = 1
+horizontal_alignment = 1
 
-[node name="artists" type="Label" parent="MarginContainer/VBoxContainer"]
-offset_top = 258.0
-offset_right = 814.0
-offset_bottom = 290.0
+[node name="artists" type="Label" parent="MarginContainer/VBoxContainer" unique_id=160441705]
+layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 2
-theme = ExtResource( 6 )
-theme_override_fonts/font = ExtResource( 1 )
+theme = ExtResource("6")
+theme_override_fonts/font = ExtResource("1")
 text = "artist"
-align = 1
+horizontal_alignment = 1
 
-[node name="audio" type="Label" parent="MarginContainer/VBoxContainer"]
-offset_top = 344.0
-offset_right = 814.0
-offset_bottom = 376.0
+[node name="audio" type="Label" parent="MarginContainer/VBoxContainer" unique_id=318674570]
+layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 2
-theme = ExtResource( 6 )
-theme_override_fonts/font = ExtResource( 1 )
+theme = ExtResource("6")
+theme_override_fonts/font = ExtResource("1")
 text = "audio"
-align = 1
+horizontal_alignment = 1
 
-[node name="close" type="Button" parent="MarginContainer/VBoxContainer"]
-offset_left = 347.0
-offset_top = 430.0
-offset_right = 467.0
-offset_bottom = 460.458
-custom_minimum_size = Vector2( 120, 30 )
+[node name="close" type="Button" parent="MarginContainer/VBoxContainer" unique_id=73769727]
+custom_minimum_size = Vector2(120, 30)
+layout_mode = 2
 size_flags_horizontal = 4
-theme_override_styles/pressed = ExtResource( 5 )
-theme_override_styles/normal = ExtResource( 4 )
+theme_override_styles/normal = ExtResource("4")
+theme_override_styles/pressed = ExtResource("5")
 text = "close"
 
 [connection signal="pressed" from="MarginContainer/VBoxContainer/close" to="." method="_on_close_pressed"]

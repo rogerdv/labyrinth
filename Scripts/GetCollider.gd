@@ -10,11 +10,16 @@ func _physics_process(_delta):
 		target_position = Vector2(0,0)
 		var collider = get_collider()
 		
-		if collider.is_in_group("tilemap"):
-			var point = get_collision_point() - get_collision_normal() * save_margin
-			var map_point = collider.local_to_map(point)
-			var tile_idx = collider.get_cell(map_point.x,map_point.y)
-			var tile_name = collider.tile_set.tile_get_name(tile_idx)
+		if collider is TileMapLayer:
+			var local_pos = collider.to_local(collision.get_position())
+			var cell_coords = collider.local_to_map(local_pos)
+			
+			# 2. Obtener el objeto TileData de esa celda
+			var tile_data = collider.get_cell_tile_data(cell_coords)
+			
+			# 3. Leer datos personalizados
+			if tile_data:
+				var tile_name = tile_data.get_custom_data("name")
 			print(tile_name)
 			get_node("../AudioStreamPlayer2D").stop()
 			match tile_name:

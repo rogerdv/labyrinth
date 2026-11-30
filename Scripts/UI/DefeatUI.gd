@@ -9,8 +9,8 @@ extends Control
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	if GameInstance.old_mode:
-		var d = DirAccess.new()
-		d.remove("user://savedgame")
+		if FileAccess.file_exists("user://savedgame"):
+			DirAccess.remove_absolute("user://savedgame")
 		
 
 

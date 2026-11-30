@@ -3,8 +3,10 @@ extends CharacterBody2D
 
 @onready var joystick = get_parent().get_node("CanvasLayer/UI").get_joystick()
 @onready var anim_mode = $AnimationTree.get("parameters/playback")
+@onready var stream_player = $AudioStreamPlayer2D
 
 const bomb = preload("res://Scenes/bomb_projectile.tscn")
+var exit_anim = preload("res://Scenes/animated_exit.tscn")
 var vec:Vector2
 var steps = preload("res://Sounds/stepstone_1.wav")
 var map_mode:bool = false
@@ -80,10 +82,11 @@ func _input(event):
 
 
 func _physics_process(delta):
-	var coll
+	var collider
+	var tile_name:String
 
 	# mobile devices
-	if OS.has_touchscreen_ui_hint() and joystick:		
+	if DisplayServer.is_touchscreen_available() and joystick:		
 		# get joystick value and normalize it
 		vec = joystick.get_value().normalized()
 	else:
@@ -109,11 +112,45 @@ func _physics_process(delta):
 			$AudioStreamPlayer2D.stop()		
 
 			
-		if (get_slide_collision_count() > 0):
-			coll = get_slide_collision(0)				
-			#$AnimationPlayer.stop()
-			$AudioStreamPlayer2D.stop()	
-			$RayCast2D.target_position = vec* Vector2(30,30)
+	var collision = get_last_slide_collision()
+	if collision:
+		collider = collision.get_collider()
+		if collider is TileMap:
+			# Método 1: Usar directamente get_coords_for_body_rid (requiere conocer el RID)
+			#var body_rid = collision.get_collider_rid()
+			#var cell_coords = collider.get_coords_for_body_rid(body_rid)
+			
+			# Método 2: Usar conversión de posición (más universal)
+			var local_pos = collider.to_local(collision.get_position())
+			var cell_coords = collider.local_to_map(local_pos)
+			
+			# Obtener TileData (el primer parámetro es el índice de capa Layer, generalmente 0)
+			var tile_data = collider.get_cell_tile_data(0, cell_coords)
+			if tile_data:
+				tile_name = tile_data.get_custom_data("name")
+				print(tile_name)
+			match tile_name:
+				"door":					
+					 # disable collider
+					get_parent().ToggleCollision(true)
+					# pause and display question
+					var panel = preload("res://UI/QuestionPanel.tscn").instantiate()
+					#panel.connect("correct",get_parent().get_node("../SceneInfo"),"correct")
+					#panel.connect("wrong",get_parent().get_node("../SceneInfo"),"wrong")
+					panel.mode = 1
+					#panel.x = map_point.x
+					#panel.y = map_point.y
+					panel.tmap = collider
+					get_parent().get_node("../CanvasLayer").add_child(panel)
+				"exit":
+					var exit_door = exit_anim.instantiate()
+					exit_door.connect("finished", Callable(self, "_exit_anim_end"))
+					get_parent().get_parent().add_child(exit_door)
+					#exit_door.position =collider.map_to_local(Vector2(map_point.x, map_point.y))
+		stream_player.stop()
+		
+
+			#$RayCast2D.target_position = vec* Vector2(30,30)
 			#print("Collided with: ", coll.collider.name)
 				
 		
@@ -163,4 +200,3 @@ func _petrify():
 
 func _teleport():	
 	emit_signal("animation_finished","teleport")
-

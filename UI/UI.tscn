@@ -1,148 +1,124 @@
-[gd_scene load_steps=16 format=2]
+[gd_scene format=3]
 
-[ext_resource path="res://Scripts/UI/Joystick_Button.gd" type="Script" id=1]
-[ext_resource path="res://Images/AllAxis_Outline.png" type="Texture2D" id=2]
-[ext_resource path="res://Images/Handle_Outline.png" type="Texture2D" id=3]
-[ext_resource path="res://Images/Handle_Outline_Drag.png" type="Texture2D" id=4]
-[ext_resource path="res://Images/progress_bar/bar_under.png" type="Texture2D" id=5]
-[ext_resource path="res://Images/progress_bar/animated_bar.tres" type="Texture2D" id=6]
-[ext_resource path="res://UI/ale_dynamicfont.tres" type="FontFile" id=7]
-[ext_resource path="res://Scripts/UI/InfoBar.gd" type="Script" id=8]
-[ext_resource path="res://UI/ScoreUpdateOnStart.gd" type="Script" id=9]
-[ext_resource path="res://UI/lab_theme.tres" type="Theme" id=10]
-[ext_resource path="res://Images/map_pressed.png" type="Texture2D" id=11]
-[ext_resource path="res://Images/Key.png" type="Texture2D" id=12]
-[ext_resource path="res://Images/bomb_pressed.png" type="Texture2D" id=14]
-[ext_resource path="res://Images/bomb_normal.png" type="Texture2D" id=15]
-[ext_resource path="res://Images/map_normal.png" type="Texture2D" id=16]
+[ext_resource type="Script" path="res://Scripts/UI/Joystick_Button.gd" id="1"]
+[ext_resource type="Texture2D" path="res://Images/AllAxis_Outline.png" id="2"]
+[ext_resource type="Texture2D" path="res://Images/Handle_Outline.png" id="3"]
+[ext_resource type="Texture2D" path="res://Images/Handle_Outline_Drag.png" id="4"]
+[ext_resource type="Texture2D" path="res://Images/progress_bar/bar_under.png" id="5"]
+[ext_resource type="Texture2D" path="res://Images/progress_bar/animated_bar.tres" id="6"]
+[ext_resource type="FontFile" path="res://UI/ale_dynamicfont.tres" id="7"]
+[ext_resource type="Script" path="res://Scripts/UI/InfoBar.gd" id="8"]
+[ext_resource type="Script" path="res://UI/ScoreUpdateOnStart.gd" id="9"]
+[ext_resource type="Theme" path="res://UI/lab_theme.tres" id="10"]
+[ext_resource type="Texture2D" path="res://Images/map_pressed.png" id="11"]
+[ext_resource type="Texture2D" path="res://Images/Key.png" id="12"]
+[ext_resource type="Texture2D" path="res://Images/bomb_pressed.png" id="14"]
+[ext_resource type="Texture2D" path="res://Images/bomb_normal.png" id="15"]
+[ext_resource type="Texture2D" path="res://Images/map_normal.png" id="16"]
 
-[node name="UI" type="Control"]
+[node name="UI" type="Control" unique_id=708486339]
+layout_mode = 3
+anchors_preset = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
-script = ExtResource( 8 )
-__meta__ = {
-"_edit_use_anchors_": false
-}
+script = ExtResource("8")
 
-[node name="Fire" type="TouchScreenButton" parent="."]
-position = Vector2( 765.436, 300 )
-normal = ExtResource( 15 )
-pressed = ExtResource( 14 )
+[node name="Fire" type="TouchScreenButton" parent="." unique_id=1485307960]
+position = Vector2(765.436, 300)
+texture_normal = ExtResource("15")
+texture_pressed = ExtResource("14")
 
-[node name="Map" type="TouchScreenButton" parent="."]
-position = Vector2( 761.368, 389.882 )
-normal = ExtResource( 16 )
-pressed = ExtResource( 11 )
+[node name="Map" type="TouchScreenButton" parent="." unique_id=963197505]
+position = Vector2(761.368, 389.882)
+texture_normal = ExtResource("16")
+texture_pressed = ExtResource("11")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2( 100, 385 )
-scale = Vector2( 1.2, 1.2 )
-texture = ExtResource( 2 )
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=599127365]
+position = Vector2(100, 385)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("2")
 
-[node name="TouchScreenButton" type="TouchScreenButton" parent="Sprite2D"]
-position = Vector2( -32.7, -32.744 )
-normal = ExtResource( 3 )
-pressed = ExtResource( 4 )
-script = ExtResource( 1 )
+[node name="TouchScreenButton" type="TouchScreenButton" parent="Sprite2D" unique_id=330073742]
+position = Vector2(-32.7, -32.744)
+texture_normal = ExtResource("3")
+texture_pressed = ExtResource("4")
+script = ExtResource("1")
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1903958778]
+layout_mode = 0
 anchor_right = 1.0
-__meta__ = {
-"_edit_use_anchors_": false
-}
 
-[node name="Cont" type="HBoxContainer" parent="MarginContainer"]
-offset_right = 854.0
-offset_bottom = 64.0
-custom_minimum_size = Vector2( 800, 64 )
+[node name="Cont" type="HBoxContainer" parent="MarginContainer" unique_id=1374302881]
+custom_minimum_size = Vector2(800, 64)
+layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-theme = ExtResource( 10 )
+theme = ExtResource("10")
 theme_override_constants/separation = 4
-__meta__ = {
-"_edit_use_anchors_": false
-}
 
-[node name="ScoreLabel" type="Label" parent="MarginContainer/Cont"]
-offset_right = 60.0
-offset_bottom = 64.0
-custom_minimum_size = Vector2( 60, 0 )
+[node name="ScoreLabel" type="Label" parent="MarginContainer/Cont" unique_id=1329306591]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
 size_flags_vertical = 3
 text = "score"
-align = 2
-valign = 1
+horizontal_alignment = 2
+vertical_alignment = 1
 
-[node name="Score" type="Label" parent="MarginContainer/Cont"]
-offset_left = 64.0
-offset_right = 79.0
-offset_bottom = 64.0
-custom_minimum_size = Vector2( 15, 0 )
+[node name="Score" type="Label" parent="MarginContainer/Cont" unique_id=1504066596]
+custom_minimum_size = Vector2(15, 0)
+layout_mode = 2
 size_flags_vertical = 3
-theme_override_fonts/font = ExtResource( 7 )
+theme_override_fonts/font = ExtResource("7")
 text = "0"
-valign = 1
-script = ExtResource( 9 )
+vertical_alignment = 1
+script = ExtResource("9")
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/Cont"]
-offset_left = 83.0
-offset_right = 115.0
-offset_bottom = 64.0
-custom_minimum_size = Vector2( 32, 32 )
-texture = ExtResource( 12 )
-expand = true
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/Cont" unique_id=1842286730]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("12")
+expand_mode = 1
 stretch_mode = 6
 
-[node name="keys" type="Label" parent="MarginContainer/Cont"]
-offset_left = 119.0
-offset_right = 135.0
-offset_bottom = 64.0
-custom_minimum_size = Vector2( 16, 0 )
+[node name="keys" type="Label" parent="MarginContainer/Cont" unique_id=1674000542]
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
 size_flags_vertical = 3
 text = "0"
-valign = 1
+vertical_alignment = 1
 
-[node name="TextureRect2" type="TextureRect" parent="MarginContainer/Cont"]
-offset_left = 139.0
-offset_right = 203.0
-offset_bottom = 64.0
-custom_minimum_size = Vector2( 32, 32 )
-texture = ExtResource( 15 )
+[node name="TextureRect2" type="TextureRect" parent="MarginContainer/Cont" unique_id=983633939]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("15")
 
-[node name="bombs" type="Label" parent="MarginContainer/Cont"]
-offset_left = 207.0
-offset_right = 223.0
-offset_bottom = 64.0
-custom_minimum_size = Vector2( 16, 0 )
+[node name="bombs" type="Label" parent="MarginContainer/Cont" unique_id=1220901637]
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
 size_flags_vertical = 3
 text = "0"
-valign = 1
+vertical_alignment = 1
 
-[node name="Control" type="Control" parent="MarginContainer/Cont"]
-offset_left = 227.0
-offset_right = 277.0
-offset_bottom = 64.0
-custom_minimum_size = Vector2( 50, 0 )
+[node name="Control" type="Control" parent="MarginContainer/Cont" unique_id=1024729474]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/Cont"]
-offset_left = 281.0
-offset_right = 854.0
-offset_bottom = 64.0
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/Cont" unique_id=524812328]
+layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/margin_right = 5
-theme_override_constants/margin_top = 11
 theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 11
+theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="progress" type="TextureProgressBar" parent="MarginContainer/Cont/MarginContainer"]
-offset_top = 11.0
-offset_right = 568.0
-offset_bottom = 59.0
-custom_minimum_size = Vector2( 258, 20 )
+[node name="progress" type="TextureProgressBar" parent="MarginContainer/Cont/MarginContainer" unique_id=817634830]
+custom_minimum_size = Vector2(258, 20)
+layout_mode = 2
 size_flags_horizontal = 3
 value = 100.0
-texture_under = ExtResource( 5 )
-texture_progress = ExtResource( 6 )
 nine_patch_stretch = true
+texture_under = ExtResource("5")
+texture_progress = ExtResource("6")
 
 [connection signal="pressed" from="Fire" to="." method="_on_Fire_pressed"]
 [connection signal="pressed" from="Map" to="." method="_on_Map_pressed"]

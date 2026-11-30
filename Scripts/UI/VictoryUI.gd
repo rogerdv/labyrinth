@@ -8,10 +8,10 @@ extends Control
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	$VBoxContainer/ScoreContainer/score.text = String(GameInstance.score)
-	$VBoxContainer/KeysContainer/KeysUsed.text = String(GameInstance.KeysUsed)
+	$VBoxContainer/ScoreContainer/score.text = str(GameInstance.score)
+	$VBoxContainer/KeysContainer/KeysUsed.text = str(GameInstance.KeysUsed)
 	$VBoxContainer/KeysContainer2/BombsUsed.text = str(GameInstance.BombsUsed)
-	$VBoxContainer/GhostkContainer/Gkilled.text = String(GameInstance.GhostsKilled)
+	$VBoxContainer/GhostkContainer/Gkilled.text = str(GameInstance.GhostsKilled)
 
 
 func _on_Exit_pressed() -> void:

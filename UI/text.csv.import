@@ -2,15 +2,18 @@
 
 importer="csv_translation"
 type="Translation"
+uid="uid://hok2gfftwdno"
 
 [deps]
 
-files=[ "res://UI/text.es.translation", "res://UI/text.en.translation" ]
+files=["res://UI/text.es.translation", "res://UI/text.en.translation"]
 
 source_file="res://UI/text.csv"
-dest_files=[ "res://UI/text.es.translation", "res://UI/text.en.translation" ]
+dest_files=["res://UI/text.es.translation", "res://UI/text.en.translation"]
 
 [params]
 
 compress=true
 delimiter=0
+unescape_keys=false
+unescape_translations=true

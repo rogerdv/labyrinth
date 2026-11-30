@@ -1,15 +1,19 @@
 [remap]
 
 importer="oggvorbisstr"
-type="AudioStreamOGGVorbis"
-path="res://.import/LS_Minuet_8bit.ogg-d7f7d396cb4a10e4ee2a9f2094866a6a.oggstr"
+type="AudioStreamOggVorbis"
+uid="uid://papu83kcf41e"
+path="res://.godot/imported/LS_Minuet_8bit.ogg-d7f7d396cb4a10e4ee2a9f2094866a6a.oggvorbisstr"
 
 [deps]
 
 source_file="res://Sounds/LS_Minuet_8bit.ogg"
-dest_files=[ "res://.import/LS_Minuet_8bit.ogg-d7f7d396cb4a10e4ee2a9f2094866a6a.oggstr" ]
+dest_files=["res://.godot/imported/LS_Minuet_8bit.ogg-d7f7d396cb4a10e4ee2a9f2094866a6a.oggvorbisstr"]
 
 [params]
 
 loop=true
 loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,43 +1,48 @@
-[gd_scene load_steps=5 format=2]
+[gd_scene format=3]
 
-[ext_resource path="res://Images/Key_anim.png" type="Texture2D" id=2]
-[ext_resource path="res://Scripts/key.gd" type="Script" id=3]
+[ext_resource type="Texture2D" path="res://Images/Key_anim.png" id="2"]
+[ext_resource type="Script" path="res://Scripts/key.gd" id="3"]
 
-[sub_resource type="CircleShape2D" id=1]
+[sub_resource type="CircleShape2D" id="1"]
 radius = 27.6158
 
-[sub_resource type="Animation" id=2]
+[sub_resource type="Animation" id="2"]
 length = 1.2
-loop = true
+loop_mode = 1
 tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
 tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
-tracks/0/imported = false
-tracks/0/enabled = true
 tracks/0/keys = {
-"times": PackedFloat32Array( 0, 0.2, 0.4, 0.6, 0.8, 1 ),
-"transitions": PackedFloat32Array( 1, 1, 1, 1, 1, 1 ),
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [ 0, 1, 2, 3, 4, 5 ]
+"values": [0, 1, 2, 3, 4, 5]
 }
 
-[node name="key" type="Node2D"]
-script = ExtResource( 3 )
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_udxw8"]
+_data = {
+&"float": SubResource("2")
+}
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-scale = Vector2( 0.5, 0.5 )
-texture = ExtResource( 2 )
+[node name="key" type="Node2D" unique_id=1139592916]
+script = ExtResource("3")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=268330058]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2")
 hframes = 6
 frame = 4
 
-[node name="Area2D" type="Area2D" parent="."]
+[node name="Area2D" type="Area2D" parent="." unique_id=1362518667]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
-shape = SubResource( 1 )
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=49830236]
+shape = SubResource("1")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-autoplay = "float"
-anims/float = SubResource( 2 )
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1859111646]
+libraries/ = SubResource("AnimationLibrary_udxw8")
+autoplay = &"float"
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_Area2D_body_entered"]

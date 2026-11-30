@@ -32,7 +32,7 @@ func _process(delta: float) -> void:
 				GameInstance.time = 0
 			GameInstance.score += 4
 			count = 0
-			$HBoxContainer/val.text = String(GameInstance.score)
+			$HBoxContainer/val.text = str(GameInstance.score)
 			var perc = GameInstance.time/GameInstance.MAXTIME*100
 			$TextureProgressBar.value = perc
 			

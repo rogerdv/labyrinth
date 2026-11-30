@@ -1,34 +1,40 @@
-[gd_scene load_steps=4 format=2]
+[gd_scene format=3]
 
-[ext_resource path="res://Images/exit_door_anim.png" type="Texture2D" id=1]
-[ext_resource path="res://Scripts/animated_exit.gd" type="Script" id=2]
+[ext_resource type="Texture2D" path="res://Images/exit_door_anim.png" id="1"]
+[ext_resource type="Script" path="res://Scripts/animated_exit.gd" id="2"]
 
-[sub_resource type="Animation" id=1]
+[sub_resource type="Animation" id="1"]
 resource_name = "open_door"
 length = 0.6
 tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
 tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
-tracks/0/imported = false
-tracks/0/enabled = true
 tracks/0/keys = {
-"times": PackedFloat32Array( 0, 0.1, 0.2, 0.3, 0.4, 0.5 ),
-"transitions": PackedFloat32Array( 1, 1, 1, 1, 1, 1 ),
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [ 0, 1, 2, 3, 4, 5 ]
+"values": [0, 1, 2, 3, 4, 5]
 }
 
-[node name="Node2D" type="Node2D"]
-script = ExtResource( 2 )
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xq4sy"]
+_data = {
+&"open_door": SubResource("1")
+}
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2( 32, 32 )
-texture = ExtResource( 1 )
+[node name="Node2D" type="Node2D" unique_id=1520169619]
+script = ExtResource("2")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1222948057]
+position = Vector2(32, 32)
+texture = ExtResource("1")
 hframes = 7
 frame = 5
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-autoplay = "open_door"
-anims/open_door = SubResource( 1 )
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1762743260]
+libraries/ = SubResource("AnimationLibrary_xq4sy")
+autoplay = &"open_door"
+
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_AnimationPlayer_animation_finished"]

@@ -1,15 +1,19 @@
 [remap]
 
 importer="oggvorbisstr"
-type="AudioStreamOGGVorbis"
-path="res://.import/In_the_Hall_of_the_Mountain_King_Peer_Gynt.ogg-93de59a27685c70871612b24951a6c4b.oggstr"
+type="AudioStreamOggVorbis"
+uid="uid://cil6rsuhk8lwd"
+path="res://.godot/imported/In_the_Hall_of_the_Mountain_King_Peer_Gynt.ogg-93de59a27685c70871612b24951a6c4b.oggvorbisstr"
 
 [deps]
 
 source_file="res://Sounds/In_the_Hall_of_the_Mountain_King_Peer_Gynt.ogg"
-dest_files=[ "res://.import/In_the_Hall_of_the_Mountain_King_Peer_Gynt.ogg-93de59a27685c70871612b24951a6c4b.oggstr" ]
+dest_files=["res://.godot/imported/In_the_Hall_of_the_Mountain_King_Peer_Gynt.ogg-93de59a27685c70871612b24951a6c4b.oggvorbisstr"]
 
 [params]
 
 loop=true
 loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

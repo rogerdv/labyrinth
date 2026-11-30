@@ -1,217 +1,162 @@
-[gd_scene load_steps=13 format=2]
+[gd_scene format=3]
 
-[ext_resource path="res://UI/ale_title.tres" type="FontFile" id=1]
-[ext_resource path="res://UI/lab_theme.tres" type="Theme" id=2]
-[ext_resource path="res://Images/door.png" type="Texture2D" id=3]
-[ext_resource path="res://Images/bomb.png" type="Texture2D" id=4]
-[ext_resource path="res://Images/time bonus.png" type="Texture2D" id=5]
-[ext_resource path="res://Images/Key.png" type="Texture2D" id=7]
-[ext_resource path="res://UI/buttonstyle_normal.tres" type="StyleBox" id=8]
-[ext_resource path="res://UI/buttonstyle_pressed.tres" type="StyleBox" id=9]
-[ext_resource path="res://Scripts/UI/InstructionsUI.gd" type="Script" id=10]
-[ext_resource path="res://Images/ghost.png" type="Texture2D" id=11]
-[ext_resource path="res://Scripts/UI/focus_control.gd" type="Script" id=12]
-[ext_resource path="res://Images/exit_door.png" type="Texture2D" id=13]
+[ext_resource type="FontFile" path="res://UI/ale_title.tres" id="1"]
+[ext_resource type="Theme" path="res://UI/lab_theme.tres" id="2"]
+[ext_resource type="Texture2D" path="res://Images/door.png" id="3"]
+[ext_resource type="Texture2D" path="res://Images/bomb.png" id="4"]
+[ext_resource type="Texture2D" path="res://Images/time bonus.png" id="5"]
+[ext_resource type="Texture2D" path="res://Images/Key.png" id="7"]
+[ext_resource type="StyleBox" path="res://UI/buttonstyle_normal.tres" id="8"]
+[ext_resource type="StyleBox" path="res://UI/buttonstyle_pressed.tres" id="9"]
+[ext_resource type="Script" path="res://Scripts/UI/InstructionsUI.gd" id="10"]
+[ext_resource type="Texture2D" path="res://Images/ghost.png" id="11"]
+[ext_resource type="Script" path="res://Scripts/UI/focus_control.gd" id="12"]
+[ext_resource type="Texture2D" path="res://Images/exit_door.png" id="13"]
 
-[node name="Control" type="Control"]
+[node name="Control" type="Control" unique_id=40572707]
+layout_mode = 3
+anchors_preset = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
-script = ExtResource( 10 )
-__meta__ = {
-"_edit_use_anchors_": false
-}
+script = ExtResource("10")
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1471007802]
+layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_bottom = -1.0
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_top = 10
 theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 10
-__meta__ = {
-"_edit_use_anchors_": false
-}
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
-offset_left = 20.0
-offset_top = 10.0
-offset_right = 834.0
-offset_bottom = 469.0
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=928322493]
+layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer"]
-offset_right = 814.0
-offset_bottom = 32.0
-theme_override_fonts/font = ExtResource( 1 )
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1651806907]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1")
 text = "main_inst"
-align = 1
+horizontal_alignment = 1
 
-[node name="HBoxContainer7" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
-offset_top = 36.0
-offset_right = 814.0
-offset_bottom = 76.0
+[node name="HBoxContainer7" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1762371765]
+layout_mode = 2
 theme_override_constants/separation = 2
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer7"]
-offset_right = 40.0
-offset_bottom = 40.0
-custom_minimum_size = Vector2( 40, 40 )
-texture = ExtResource( 13 )
-expand = true
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer7" unique_id=254193641]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = ExtResource("13")
+expand_mode = 1
 stretch_mode = 6
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer7"]
-offset_left = 42.0
-offset_top = 6.0
-offset_right = 814.0
-offset_bottom = 33.0
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer7" unique_id=1537247029]
+layout_mode = 2
 size_flags_horizontal = 3
-theme = ExtResource( 2 )
+theme = ExtResource("2")
 text = "inst2"
-autowrap = true
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
-offset_top = 80.0
-offset_right = 814.0
-offset_bottom = 120.0
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=2138226158]
+layout_mode = 2
 theme_override_constants/separation = 2
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer"]
-offset_right = 40.0
-offset_bottom = 40.0
-custom_minimum_size = Vector2( 40, 40 )
-texture = ExtResource( 3 )
-expand = true
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=501978132]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = ExtResource("3")
+expand_mode = 1
 stretch_mode = 6
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer"]
-offset_left = 42.0
-offset_top = 6.0
-offset_right = 814.0
-offset_bottom = 33.0
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1018724763]
+layout_mode = 2
 size_flags_horizontal = 3
-theme = ExtResource( 2 )
+theme = ExtResource("2")
 text = "door"
-autowrap = true
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
-offset_top = 124.0
-offset_right = 814.0
-offset_bottom = 164.0
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=421491546]
+layout_mode = 2
 theme_override_constants/separation = 2
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer2"]
-offset_right = 40.0
-offset_bottom = 40.0
-custom_minimum_size = Vector2( 40, 40 )
-texture = ExtResource( 11 )
-expand = true
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1677506182]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = ExtResource("11")
+expand_mode = 1
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2"]
-offset_left = 42.0
-offset_top = 6.0
-offset_right = 814.0
-offset_bottom = 33.0
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1079866441]
+layout_mode = 2
 size_flags_horizontal = 3
-theme = ExtResource( 2 )
+theme = ExtResource("2")
 text = "ghost"
-autowrap = true
 
-[node name="HBoxContainer3" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
-offset_top = 168.0
-offset_right = 814.0
-offset_bottom = 208.0
+[node name="HBoxContainer3" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1948629667]
+layout_mode = 2
 theme_override_constants/separation = 2
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer3"]
-offset_right = 40.0
-offset_bottom = 40.0
-custom_minimum_size = Vector2( 40, 40 )
-texture = ExtResource( 5 )
-expand = true
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer3" unique_id=1768545423]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = ExtResource("5")
+expand_mode = 1
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer3"]
-offset_left = 42.0
-offset_top = 6.0
-offset_right = 814.0
-offset_bottom = 33.0
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer3" unique_id=681602084]
+layout_mode = 2
 size_flags_horizontal = 3
-theme = ExtResource( 2 )
+theme = ExtResource("2")
 text = "timebonus"
-autowrap = true
 
-[node name="HBoxContainer4" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
-offset_top = 212.0
-offset_right = 814.0
-offset_bottom = 252.0
+[node name="HBoxContainer4" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1337039571]
+layout_mode = 2
 theme_override_constants/separation = 2
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer4"]
-offset_right = 40.0
-offset_bottom = 40.0
-custom_minimum_size = Vector2( 40, 40 )
-texture = ExtResource( 4 )
-expand = true
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer4" unique_id=1338363484]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = ExtResource("4")
+expand_mode = 1
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer4"]
-offset_left = 42.0
-offset_top = 6.0
-offset_right = 814.0
-offset_bottom = 33.0
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer4" unique_id=1405226198]
+layout_mode = 2
 size_flags_horizontal = 3
-theme = ExtResource( 2 )
+theme = ExtResource("2")
 text = "bomb"
-autowrap = true
 
-[node name="HBoxContainer5" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
-offset_top = 256.0
-offset_right = 814.0
-offset_bottom = 296.0
+[node name="HBoxContainer5" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=770778573]
+layout_mode = 2
 theme_override_constants/separation = 2
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer5"]
-offset_right = 40.0
-offset_bottom = 40.0
-custom_minimum_size = Vector2( 40, 40 )
-texture = ExtResource( 7 )
-expand = true
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer5" unique_id=1831200214]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = ExtResource("7")
+expand_mode = 1
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer5"]
-offset_left = 42.0
-offset_top = 6.0
-offset_right = 814.0
-offset_bottom = 33.0
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer5" unique_id=1050871413]
+layout_mode = 2
 size_flags_horizontal = 3
-theme = ExtResource( 2 )
+theme = ExtResource("2")
 text = "key"
-autowrap = true
 
-[node name="HBoxContainer6" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
-offset_top = 300.0
-offset_right = 814.0
-offset_bottom = 327.0
+[node name="HBoxContainer6" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=215488529]
+layout_mode = 2
 theme_override_constants/separation = 2
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer6"]
-offset_right = 814.0
-offset_bottom = 27.0
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer6" unique_id=2051035539]
+layout_mode = 2
 size_flags_horizontal = 3
-theme = ExtResource( 2 )
+theme = ExtResource("2")
 text = "map"
-autowrap = true
 
-[node name="close" type="Button" parent="MarginContainer/VBoxContainer"]
-offset_left = 347.0
-offset_top = 331.0
-offset_right = 467.0
-offset_bottom = 377.458
-custom_minimum_size = Vector2( 120, 0 )
+[node name="close" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1075502198]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
 size_flags_horizontal = 4
-theme = ExtResource( 2 )
-theme_override_styles/hover = ExtResource( 8 )
-theme_override_styles/pressed = ExtResource( 9 )
-theme_override_styles/normal = ExtResource( 8 )
+theme = ExtResource("2")
+theme_override_styles/normal = ExtResource("8")
+theme_override_styles/pressed = ExtResource("9")
+theme_override_styles/hover = ExtResource("8")
 text = "close"
-script = ExtResource( 12 )
+script = ExtResource("12")
+
 [connection signal="pressed" from="MarginContainer/VBoxContainer/close" to="." method="_on_close_pressed"]

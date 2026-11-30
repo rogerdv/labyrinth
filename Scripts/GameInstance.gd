@@ -50,13 +50,11 @@ func _ready() -> void:
 
 
 func SaveGame():
-	var savefile = File.new()
-	
-	savefile.open("user://savedgame", File.WRITE)
-	
-	#print("name of scene to save: ", get_tree().current_scene.filename)
-	
-	savefile.store_pascal_string(get_tree().current_scene.filename)
+	var savefile = FileAccess.open("user://savedgame", FileAccess.WRITE)
+
+	#print("name of scene to save: ", get_tree().current_scene.scene_file_path)
+
+	savefile.store_pascal_string(get_tree().current_scene.scene_file_path)
 	savefile.store_32(score)
 	savefile.store_32(KeysUsed)
 	savefile.store_32(BombsUsed)
@@ -69,14 +67,12 @@ func SaveGame():
 
 
 func LoadGame():
-	var savedfile = File.new()
-	
-	if not savedfile.file_exists("user://savedgame"):
+	if not FileAccess.file_exists("user://savedgame"):
 		#print("error: you don't have a saved game!")
 		return # Error! We don't have a save to load.
-		
-	savedfile.open("user://savedgame", File.READ)
-	
+
+	var savedfile = FileAccess.open("user://savedgame", FileAccess.READ)
+
 	var scene = savedfile.get_pascal_string()
 	
 	score = savedfile.get_32()
@@ -93,9 +89,8 @@ func LoadGame():
 	get_tree().change_scene_to_file(scene)
 
 func delete_game():
-	var dir = DirAccess.new()
-	if dir.file_exists("user://savedgame"):
-		dir.remove("user://savedgame")
+	if FileAccess.file_exists("user://savedgame"):
+		DirAccess.remove_absolute("user://savedgame")
 	
 
 func get_easy_rand_question():
@@ -137,35 +132,29 @@ func _detect_os_locate():
 
 
 func _read_easy_question_db_by_lang(lang):
-	var file = File.new()
-	file.open("res://QuestionsDB/easy-" + lang + ".json", File.READ)
-	
+	var file = FileAccess.open("res://QuestionsDB/easy-" + lang + ".json", FileAccess.READ)
+
 	var test_json_conv = JSON.new()
-	test_json_conv.parse(file.get_as_text())
-	var json_result = test_json_conv.get_data()
-	easy = json_result.result
+	error = test_json_conv.parse(file.get_as_text())
+	easy = test_json_conv.get_data()
 	print(easy.size())
-	error = json_result.error
-	
+
 	file.close()
 
 
 func _read_ghost_question_db_by_lang(lang):
-	var file = File.new()
-	file.open("res://QuestionsDB/ghost-" + lang + ".json", File.READ)
-	
+	var file = FileAccess.open("res://QuestionsDB/ghost-" + lang + ".json", FileAccess.READ)
+
 	var test_json_conv = JSON.new()
-	test_json_conv.parse(file.get_as_text())
-	var json_result = test_json_conv.get_data()
-	ghost = json_result.result
-	error = json_result.error
+	error = test_json_conv.parse(file.get_as_text())
+	ghost = test_json_conv.get_data()
 	print(ghost.size())
 	file.close()
 
 
 func _manage_easy_stack(idx : int):
 	if PrevEasy.size() == 65:
-		PrevEasy.remove(0)
+		PrevEasy.remove_at(0)
 		PrevEasy.append(idx)
 	else:
 		PrevEasy.append(idx)
@@ -173,7 +162,7 @@ func _manage_easy_stack(idx : int):
 
 func _manage_ghost_stack(idx : int):
 	if PrevGhost.size() == 40:
-		PrevGhost.remove(0)
+		PrevGhost.remove_at(0)
 		PrevGhost.append(idx)
 	else:
 		PrevGhost.append(idx)
@@ -188,8 +177,7 @@ func _shuffle_question_choices(question):
 	return question
 
 func read_conf():
-	var config = File.new()
-	if not config.file_exists(conf_name):
+	if not FileAccess.file_exists(conf_name):
 		old_mode = false
 		invert_control = false
 		premium = false
@@ -197,8 +185,8 @@ func read_conf():
 		save_conf()
 	else:
 		var temp
-		config.open(conf_name, File.READ)
-		
+		var config = FileAccess.open(conf_name, FileAccess.READ)
+
 		temp = config.get_16()
 		if temp == 1:
 			old_mode = true
@@ -219,8 +207,7 @@ func read_conf():
 
 
 func save_conf():
-	var config = File.new()
-	config.open(conf_name, File.WRITE)
+	var config = FileAccess.open(conf_name, FileAccess.WRITE)
 	if old_mode:
 		config.store_16(1)
 	else:

@@ -1,15 +1,19 @@
 [remap]
 
 importer="oggvorbisstr"
-type="AudioStreamOGGVorbis"
-path="res://.import/LS_Intro_8bit.ogg-22f836774a98cc501645acc738f10b4e.oggstr"
+type="AudioStreamOggVorbis"
+uid="uid://cvuy6iikqapxb"
+path="res://.godot/imported/LS_Intro_8bit.ogg-22f836774a98cc501645acc738f10b4e.oggvorbisstr"
 
 [deps]
 
 source_file="res://Sounds/LS_Intro_8bit.ogg"
-dest_files=[ "res://.import/LS_Intro_8bit.ogg-22f836774a98cc501645acc738f10b4e.oggstr" ]
+dest_files=["res://.godot/imported/LS_Intro_8bit.ogg-22f836774a98cc501645acc738f10b4e.oggvorbisstr"]
 
 [params]
 
 loop=true
 loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

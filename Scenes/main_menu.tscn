@@ -1,41 +1,39 @@
-[gd_scene load_steps=12 format=2]
+[gd_scene format=3 uid="uid://dnyn0krpaox32"]
 
-[ext_resource path="res://Scripts/UI/main_menu.gd" type="Script" id=1]
-[ext_resource path="res://UI/buttonstyle_normal.tres" type="StyleBox" id=2]
-[ext_resource path="res://UI/buttonstyle_pressed.tres" type="StyleBox" id=3]
-[ext_resource path="res://UI/lab_theme.tres" type="Theme" id=4]
-[ext_resource path="res://UI/latch_title.tres" type="FontFile" id=5]
-[ext_resource path="res://Scripts/UI/focus_control.gd" type="Script" id=7]
-[ext_resource path="res://Scripts/UI/CheckSave.gd" type="Script" id=8]
-[ext_resource path="res://Images/menu pic.png" type="Texture2D" id=9]
-[ext_resource path="res://Sounds/LS_Minuet_8bit.ogg" type="AudioStream" id=10]
-[ext_resource path="res://Images/half-transp.png" type="Texture2D" id=11]
+[ext_resource type="Script" uid="uid://dm5leq8cy408j" path="res://Scripts/UI/main_menu.gd" id="1"]
+[ext_resource type="StyleBox" path="res://UI/buttonstyle_normal.tres" id="2"]
+[ext_resource type="StyleBox" path="res://UI/buttonstyle_pressed.tres" id="3"]
+[ext_resource type="Theme" path="res://UI/lab_theme.tres" id="4"]
+[ext_resource type="FontFile" path="res://UI/latch_title.tres" id="5"]
+[ext_resource type="Script" uid="uid://b8nuhun0ilfuf" path="res://Scripts/UI/focus_control.gd" id="7"]
+[ext_resource type="Script" uid="uid://bvoxhefkg7cua" path="res://Scripts/UI/CheckSave.gd" id="8"]
+[ext_resource type="Texture2D" uid="uid://dn14msrkt0odj" path="res://Images/menu pic.png" id="9"]
+[ext_resource type="AudioStream" uid="uid://papu83kcf41e" path="res://Sounds/LS_Minuet_8bit.ogg" id="10"]
+[ext_resource type="Texture2D" uid="uid://8w1wohwkyl4w" path="res://Images/half-transp.png" id="11"]
 
-[sub_resource type="StyleBoxTexture" id=1]
-texture = ExtResource( 11 )
-region_rect = Rect2( 0, 0, 128, 125 )
+[sub_resource type="StyleBoxTexture" id="1"]
+texture = ExtResource("11")
+region_rect = Rect2(0, 0, 128, 125)
 
-[node name="Control" type="Control"]
+[node name="Control" type="Control" unique_id=954342270]
+layout_mode = 3
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_top = -0.579102
 offset_bottom = -0.579102
-theme = ExtResource( 4 )
-script = ExtResource( 1 )
-__meta__ = {
-"_edit_horizontal_guides_": [ 70.037 ]
-}
+theme = ExtResource("4")
+script = ExtResource("1")
 
-[node name="TextureRect" type="TextureRect" parent="."]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=992517127]
+layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
-texture = ExtResource( 9 )
-expand = true
-__meta__ = {
-"_edit_use_anchors_": false
-}
+texture = ExtResource("9")
+expand_mode = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1588879122]
+layout_mode = 0
 anchor_left = 0.069
 anchor_top = 0.11
 anchor_right = 0.318
@@ -46,148 +44,129 @@ offset_right = -5.57199
 offset_bottom = -56.84
 theme_override_constants/separation = 7
 
-[node name="newgame" type="Button" parent="VBoxContainer"]
-offset_right = 207.0
-offset_bottom = 46.4579
+[node name="newgame" type="Button" parent="VBoxContainer" unique_id=149653174]
+layout_mode = 2
+size_flags_vertical = 3
 focus_neighbor_top = NodePath("../quit")
 focus_neighbor_bottom = NodePath("../continue")
-size_flags_vertical = 3
-theme = ExtResource( 4 )
-theme_override_styles/hover = ExtResource( 2 )
-theme_override_styles/pressed = ExtResource( 3 )
-theme_override_styles/normal = ExtResource( 2 )
+theme = ExtResource("4")
+theme_override_styles/normal = ExtResource("2")
+theme_override_styles/pressed = ExtResource("3")
+theme_override_styles/hover = ExtResource("2")
 text = "main_new"
-script = ExtResource( 7 )
+script = ExtResource("7")
 
-[node name="continue" type="Button" parent="VBoxContainer"]
-offset_top = 53.0
-offset_right = 207.0
-offset_bottom = 99.4579
+[node name="continue" type="Button" parent="VBoxContainer" unique_id=403364796]
+layout_mode = 2
+size_flags_vertical = 3
 focus_neighbor_top = NodePath("../newgame")
 focus_neighbor_bottom = NodePath("../instructions")
-size_flags_vertical = 3
-theme = ExtResource( 4 )
-theme_override_styles/hover = ExtResource( 2 )
-theme_override_styles/pressed = ExtResource( 3 )
-theme_override_styles/normal = ExtResource( 2 )
+theme = ExtResource("4")
+theme_override_styles/normal = ExtResource("2")
+theme_override_styles/pressed = ExtResource("3")
+theme_override_styles/hover = ExtResource("2")
 text = "main_cont"
-script = ExtResource( 8 )
+script = ExtResource("8")
 
-[node name="instructions" type="Button" parent="VBoxContainer"]
-offset_top = 106.0
-offset_right = 207.0
-offset_bottom = 152.458
-focus_neighbor_top = NodePath("../continue")
+[node name="instructions" type="Button" parent="VBoxContainer" unique_id=838415258]
+layout_mode = 2
 size_flags_vertical = 3
-theme = ExtResource( 4 )
-theme_override_styles/hover = ExtResource( 2 )
-theme_override_styles/pressed = ExtResource( 3 )
-theme_override_styles/normal = ExtResource( 2 )
+focus_neighbor_top = NodePath("../continue")
+theme = ExtResource("4")
+theme_override_styles/normal = ExtResource("2")
+theme_override_styles/pressed = ExtResource("3")
+theme_override_styles/hover = ExtResource("2")
 text = "main_inst"
 
-[node name="donate" type="Button" parent="VBoxContainer"]
-offset_top = 159.0
-offset_right = 207.0
-offset_bottom = 205.458
-focus_neighbor_top = NodePath("../continue")
+[node name="donate" type="Button" parent="VBoxContainer" unique_id=1011785950]
+layout_mode = 2
 size_flags_vertical = 3
-theme = ExtResource( 4 )
-theme_override_styles/hover = ExtResource( 2 )
-theme_override_styles/pressed = ExtResource( 3 )
-theme_override_styles/normal = ExtResource( 2 )
+focus_neighbor_top = NodePath("../continue")
+theme = ExtResource("4")
+theme_override_styles/normal = ExtResource("2")
+theme_override_styles/pressed = ExtResource("3")
+theme_override_styles/hover = ExtResource("2")
 text = "main_donate"
 
-[node name="credits" type="Button" parent="VBoxContainer"]
-offset_top = 212.0
-offset_right = 207.0
-offset_bottom = 258.458
-focus_neighbor_bottom = NodePath("../quit")
+[node name="credits" type="Button" parent="VBoxContainer" unique_id=2101432022]
+layout_mode = 2
 size_flags_vertical = 3
-theme = ExtResource( 4 )
-theme_override_styles/hover = ExtResource( 2 )
-theme_override_styles/pressed = ExtResource( 3 )
-theme_override_styles/normal = ExtResource( 2 )
+focus_neighbor_bottom = NodePath("../quit")
+theme = ExtResource("4")
+theme_override_styles/normal = ExtResource("2")
+theme_override_styles/pressed = ExtResource("3")
+theme_override_styles/hover = ExtResource("2")
 text = "main_creds"
 
-[node name="quit" type="Button" parent="VBoxContainer"]
-offset_top = 265.0
-offset_right = 207.0
-offset_bottom = 311.458
+[node name="quit" type="Button" parent="VBoxContainer" unique_id=766658067]
+layout_mode = 2
+size_flags_vertical = 3
 focus_neighbor_top = NodePath("../credits")
 focus_neighbor_bottom = NodePath("../newgame")
-size_flags_vertical = 3
-theme = ExtResource( 4 )
-theme_override_styles/hover = ExtResource( 2 )
-theme_override_styles/pressed = ExtResource( 3 )
-theme_override_styles/normal = ExtResource( 2 )
+theme = ExtResource("4")
+theme_override_styles/normal = ExtResource("2")
+theme_override_styles/pressed = ExtResource("3")
+theme_override_styles/hover = ExtResource("2")
 text = "main_quit"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="."]
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1458688724]
+layout_mode = 0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_top = -71.0
 offset_bottom = -2.0
 theme_override_constants/separation = 0
-__meta__ = {
-"_edit_use_anchors_": false
-}
 
-[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer"]
-offset_right = 854.0
-offset_bottom = 69.0
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer" unique_id=88047195]
+layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/margin_right = 20
 
-[node name="develop_by" type="Label" parent="HBoxContainer/MarginContainer"]
-offset_top = 21.0
-offset_right = 834.0
-offset_bottom = 48.0
+[node name="develop_by" type="Label" parent="HBoxContainer/MarginContainer" unique_id=1297236736]
+layout_mode = 2
 size_flags_horizontal = 3
-theme = ExtResource( 4 )
+theme = ExtResource("4")
 text = "Versus Windmills"
-align = 1
-__meta__ = {
-"_edit_use_anchors_": false
-}
+horizontal_alignment = 1
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
-stream = ExtResource( 10 )
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1763068983]
+stream = ExtResource("10")
 volume_db = -4.0
 autoplay = true
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=2018762359]
+layout_mode = 0
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -167.0
 offset_top = 2.0
 offset_right = 169.0
 offset_bottom = 33.0
-theme_override_colors/font_color = Color( 0, 0, 0, 1 )
-theme_override_colors/font_shadow_color = Color( 0.607843, 0.513726, 0.513726, 1 )
-theme_override_fonts/font = ExtResource( 5 )
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0.607843, 0.513726, 0.513726, 1)
+theme_override_fonts/font = ExtResource("5")
 text = "title"
-align = 1
-valign = 1
-__meta__ = {
-"_edit_use_anchors_": false
-}
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="demo" type="Label" parent="."]
+[node name="demo" type="Label" parent="." unique_id=1566014489]
+layout_mode = 0
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -107.0
 offset_top = 44.0
 offset_right = 106.0
 offset_bottom = 71.0
-theme = ExtResource( 4 )
-theme_override_colors/font_color = Color( 0, 0, 0, 1 )
-theme_override_colors/font_shadow_color = Color( 0.921569, 0.870588, 0.870588, 1 )
+theme = ExtResource("4")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0.921569, 0.870588, 0.870588, 1)
 text = "Ver. 1.2.1 Quantic Rain"
-align = 1
-valign = 1
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="PanelContainer" type="PanelContainer" parent="."]
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=188169848]
+layout_mode = 0
 anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
@@ -196,90 +175,58 @@ offset_left = -355.0
 offset_top = -165.0
 offset_right = -7.0
 offset_bottom = -4.0
-theme_override_styles/panel = SubResource( 1 )
-__meta__ = {
-"_edit_use_anchors_": false
-}
+theme_override_styles/panel = SubResource("1")
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="PanelContainer"]
-offset_right = 348.0
-offset_bottom = 193.0
-__meta__ = {
-"_edit_use_anchors_": false
-}
+[node name="VBoxContainer2" type="VBoxContainer" parent="PanelContainer" unique_id=1715401840]
+layout_mode = 2
 
-[node name="Label2" type="Label" parent="PanelContainer/VBoxContainer2"]
-offset_right = 348.0
-offset_bottom = 27.0
-theme = ExtResource( 4 )
-theme_override_colors/font_color = Color( 0, 0, 0, 1 )
+[node name="Label2" type="Label" parent="PanelContainer/VBoxContainer2" unique_id=180604247]
+layout_mode = 2
+theme = ExtResource("4")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "opts"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer2"]
-offset_top = 31.0
-offset_right = 348.0
-offset_bottom = 79.0
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer2" unique_id=586995115]
+layout_mode = 2
 
-[node name="old_mode" type="CheckButton" parent="PanelContainer/VBoxContainer2/HBoxContainer"]
-offset_right = 82.4711
-offset_bottom = 48.4579
-__meta__ = {
-"_edit_use_anchors_": false
-}
+[node name="old_mode" type="CheckButton" parent="PanelContainer/VBoxContainer2/HBoxContainer" unique_id=1787644141]
+layout_mode = 2
 
-[node name="info" type="Label" parent="PanelContainer/VBoxContainer2/HBoxContainer"]
-offset_left = 86.0
-offset_top = 10.0
-offset_right = 136.0
-offset_bottom = 37.0
-theme = ExtResource( 4 )
-theme_override_colors/font_color = Color( 0, 0, 0, 1 )
+[node name="info" type="Label" parent="PanelContainer/VBoxContainer2/HBoxContainer" unique_id=987890021]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("4")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "mode"
-__meta__ = {
-"_edit_use_anchors_": false
-}
+autowrap_mode = 2
 
-[node name="Label" type="Label" parent="PanelContainer/VBoxContainer2"]
-offset_top = 83.0
-offset_right = 348.0
-offset_bottom = 110.0
-theme = ExtResource( 4 )
-theme_override_colors/font_color = Color( 0, 0, 0, 1 )
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer2" unique_id=1693798140]
+layout_mode = 2
+theme = ExtResource("4")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "mode_help"
-autowrap = true
+autowrap_mode = 2
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer/VBoxContainer2"]
-offset_top = 114.0
-offset_right = 348.0
-offset_bottom = 162.0
+[node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer/VBoxContainer2" unique_id=175942595]
+layout_mode = 2
 
-[node name="invert" type="CheckButton" parent="PanelContainer/VBoxContainer2/HBoxContainer2"]
-offset_right = 82.4711
-offset_bottom = 48.4579
-__meta__ = {
-"_edit_use_anchors_": false
-}
+[node name="invert" type="CheckButton" parent="PanelContainer/VBoxContainer2/HBoxContainer2" unique_id=901110904]
+layout_mode = 2
 
-[node name="info" type="Label" parent="PanelContainer/VBoxContainer2/HBoxContainer2"]
-offset_left = 86.0
-offset_top = 10.0
-offset_right = 135.0
-offset_bottom = 37.0
-theme = ExtResource( 4 )
-theme_override_colors/font_color = Color( 0, 0, 0, 1 )
+[node name="info" type="Label" parent="PanelContainer/VBoxContainer2/HBoxContainer2" unique_id=1120920017]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("4")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "invert"
-__meta__ = {
-"_edit_use_anchors_": false
-}
+autowrap_mode = 2
 
-[node name="Label3" type="Label" parent="PanelContainer/VBoxContainer2"]
-offset_top = 166.0
-offset_right = 348.0
-offset_bottom = 193.0
-theme = ExtResource( 4 )
-theme_override_colors/font_color = Color( 0, 0, 0, 1 )
+[node name="Label3" type="Label" parent="PanelContainer/VBoxContainer2" unique_id=1408155695]
+layout_mode = 2
+theme = ExtResource("4")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "invert_help"
-autowrap = true
+autowrap_mode = 2
 
 [connection signal="pressed" from="VBoxContainer/newgame" to="." method="_on_newgame_pressed"]
 [connection signal="pressed" from="VBoxContainer/continue" to="." method="_on_continue_pressed"]

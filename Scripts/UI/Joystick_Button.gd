@@ -15,7 +15,7 @@ var threshold = 10
 
 func ready():
 	# need to test
-	if OS.has_touchscreen_ui_hint():
+	if DisplayServer.is_touchscreen_available():
 		get_parent().visible=true
 
 func _process(delta):

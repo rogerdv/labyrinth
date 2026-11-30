@@ -16,7 +16,7 @@ var door_anim = preload("res://Scenes/animated_door.tscn")
 var wrong=false
 
 func _ready() -> void:			
-	$PanelContainer/VBoxContainer/HBoxContainer/time.text = String(counter)	
+	$PanelContainer/VBoxContainer/HBoxContainer/time.text = str(counter)	
 	
 	if (mode == 1):
 		# get a random question
@@ -43,7 +43,7 @@ func _process(delta: float) -> void:
 		timer = 0
 		counter -= 1
 		if counter > 0:
-			$PanelContainer/VBoxContainer/HBoxContainer/time.text = String(counter)
+			$PanelContainer/VBoxContainer/HBoxContainer/time.text = str(counter)
 		else:
 			# failed the question, time out
 			$AudioStreamPlayer.stream = fail_sound
