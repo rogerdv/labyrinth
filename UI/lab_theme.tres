@@ -1,20 +1,36 @@
-[gd_resource type="Theme" format=3]
+[gd_resource type="Theme" format=3 uid="uid://bdd2flhyphv6d"]
 
-[ext_resource type="FontFile" path="res://UI/ale_dynamicfont.tres" id="4"]
+[ext_resource type="Texture2D" uid="uid://mow336cqw5iv" path="res://UI/boton_disabled.png" id="2_pk7j8"]
+[ext_resource type="Texture2D" uid="uid://b42ctarmjo27j" path="res://UI/boton_hover.png" id="3_enxrb"]
+[ext_resource type="FontFile" uid="uid://cbqdeb2q4cfus" path="res://UI/ale_dynamicfont.tres" id="4"]
+[ext_resource type="Texture2D" uid="uid://dmdxdfn02b23w" path="res://UI/boton_normal.png" id="4_5i5ql"]
+[ext_resource type="Texture2D" uid="uid://bm6ca3ixmw1e3" path="res://UI/boton_pressed.png" id="5_mypbv"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pnghd"]
+texture = ExtResource("2_pk7j8")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ucimo"]
+texture = ExtResource("3_enxrb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ljip0"]
+texture = ExtResource("4_5i5ql")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8m2le"]
+texture = ExtResource("5_mypbv")
 
 [resource]
 default_font = ExtResource("4")
-Button/colors/font_color = Color(0, 0, 0, 1)
+Button/colors/font_color = Color(0.99215686, 0.99215686, 0.99215686, 1)
 Button/colors/font_color_disabled = Color(0, 0, 0, 1)
 Button/colors/font_color_hover = Color(0, 0, 0, 1)
 Button/colors/font_color_pressed = Color(0, 0, 0, 1)
 Button/constants/hseparation = 3
 Button/fonts/font = ExtResource("4")
-Button/styles/disabled = null
+Button/styles/disabled = SubResource("StyleBoxTexture_pnghd")
 Button/styles/focus = null
-Button/styles/hover = null
-Button/styles/normal = null
-Button/styles/pressed = null
+Button/styles/hover = SubResource("StyleBoxTexture_ucimo")
+Button/styles/normal = SubResource("StyleBoxTexture_ljip0")
+Button/styles/pressed = SubResource("StyleBoxTexture_8m2le")
 CheckBox/colors/font_color = Color(0, 0, 0, 1)
 CheckBox/colors/font_color_disabled = Color(0, 0, 0, 1)
 CheckBox/colors/font_color_hover = Color(0, 0, 0, 1)

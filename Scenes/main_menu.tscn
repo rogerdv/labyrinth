@@ -1,9 +1,7 @@
 [gd_scene format=3 uid="uid://dnyn0krpaox32"]
 
 [ext_resource type="Script" uid="uid://dm5leq8cy408j" path="res://Scripts/UI/main_menu.gd" id="1"]
-[ext_resource type="StyleBox" path="res://UI/buttonstyle_normal.tres" id="2"]
-[ext_resource type="StyleBox" path="res://UI/buttonstyle_pressed.tres" id="3"]
-[ext_resource type="Theme" path="res://UI/lab_theme.tres" id="4"]
+[ext_resource type="Theme" uid="uid://bdd2flhyphv6d" path="res://UI/lab_theme.tres" id="4"]
 [ext_resource type="FontFile" path="res://UI/latch_title.tres" id="5"]
 [ext_resource type="Script" uid="uid://b8nuhun0ilfuf" path="res://Scripts/UI/focus_control.gd" id="7"]
 [ext_resource type="Script" uid="uid://bvoxhefkg7cua" path="res://Scripts/UI/CheckSave.gd" id="8"]
@@ -52,9 +50,6 @@ size_flags_vertical = 3
 focus_neighbor_top = NodePath("../quit")
 focus_neighbor_bottom = NodePath("../continue")
 theme = ExtResource("4")
-theme_override_styles/normal = ExtResource("2")
-theme_override_styles/pressed = ExtResource("3")
-theme_override_styles/hover = ExtResource("2")
 text = "main_new"
 script = ExtResource("7")
 
@@ -64,9 +59,6 @@ size_flags_vertical = 3
 focus_neighbor_top = NodePath("../newgame")
 focus_neighbor_bottom = NodePath("../instructions")
 theme = ExtResource("4")
-theme_override_styles/normal = ExtResource("2")
-theme_override_styles/pressed = ExtResource("3")
-theme_override_styles/hover = ExtResource("2")
 text = "main_cont"
 script = ExtResource("8")
 
@@ -75,9 +67,6 @@ layout_mode = 2
 size_flags_vertical = 3
 focus_neighbor_top = NodePath("../continue")
 theme = ExtResource("4")
-theme_override_styles/normal = ExtResource("2")
-theme_override_styles/pressed = ExtResource("3")
-theme_override_styles/hover = ExtResource("2")
 text = "main_inst"
 
 [node name="donate" type="Button" parent="VBoxContainer" unique_id=1011785950]
@@ -85,9 +74,6 @@ layout_mode = 2
 size_flags_vertical = 3
 focus_neighbor_top = NodePath("../continue")
 theme = ExtResource("4")
-theme_override_styles/normal = ExtResource("2")
-theme_override_styles/pressed = ExtResource("3")
-theme_override_styles/hover = ExtResource("2")
 text = "main_donate"
 
 [node name="credits" type="Button" parent="VBoxContainer" unique_id=2101432022]
@@ -95,9 +81,6 @@ layout_mode = 2
 size_flags_vertical = 3
 focus_neighbor_bottom = NodePath("../quit")
 theme = ExtResource("4")
-theme_override_styles/normal = ExtResource("2")
-theme_override_styles/pressed = ExtResource("3")
-theme_override_styles/hover = ExtResource("2")
 text = "main_creds"
 
 [node name="quit" type="Button" parent="VBoxContainer" unique_id=766658067]
@@ -106,9 +89,6 @@ size_flags_vertical = 3
 focus_neighbor_top = NodePath("../credits")
 focus_neighbor_bottom = NodePath("../newgame")
 theme = ExtResource("4")
-theme_override_styles/normal = ExtResource("2")
-theme_override_styles/pressed = ExtResource("3")
-theme_override_styles/hover = ExtResource("2")
 text = "main_quit"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1458688724]
@@ -185,7 +165,7 @@ layout_mode = 2
 [node name="Label2" type="Label" parent="PanelContainer/VBoxContainer2" unique_id=180604247]
 layout_mode = 2
 theme = ExtResource("4")
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0.99215686, 0.99215686, 0.99215686, 1)
 text = "opts"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer2" unique_id=586995115]
@@ -195,17 +175,19 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="info" type="Label" parent="PanelContainer/VBoxContainer2/HBoxContainer" unique_id=987890021]
+custom_maximum_size = Vector2(100, 20)
 layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("4")
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0.99215686, 0.99215686, 0.99215686, 1)
 text = "mode"
 autowrap_mode = 2
 
 [node name="Label" type="Label" parent="PanelContainer/VBoxContainer2" unique_id=1693798140]
+custom_maximum_size = Vector2(200, 20)
 layout_mode = 2
 theme = ExtResource("4")
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0.99215686, 0.99215686, 0.99215686, 1)
 text = "mode_help"
 autowrap_mode = 2
 
@@ -216,17 +198,18 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="info" type="Label" parent="PanelContainer/VBoxContainer2/HBoxContainer2" unique_id=1120920017]
+custom_maximum_size = Vector2(200, 20)
 layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("4")
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0.99215686, 0.99215686, 0.99215686, 1)
 text = "invert"
 autowrap_mode = 2
 
 [node name="Label3" type="Label" parent="PanelContainer/VBoxContainer2" unique_id=1408155695]
 layout_mode = 2
 theme = ExtResource("4")
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0.99215686, 0.99215686, 0.99215686, 1)
 text = "invert_help"
 autowrap_mode = 2
 
@@ -235,7 +218,7 @@ autowrap_mode = 2
 [connection signal="pressed" from="VBoxContainer/instructions" to="." method="_on_instructions_pressed"]
 [connection signal="pressed" from="VBoxContainer/donate" to="." method="_on_donate_pressed"]
 [connection signal="pressed" from="VBoxContainer/credits" to="." method="_on_credits_pressed"]
-[connection signal="pressed" from="VBoxContainer/quit" to="." method="_on_newgame_pressed"]
 [connection signal="pressed" from="VBoxContainer/quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="VBoxContainer/quit" to="." method="_on_newgame_pressed"]
 [connection signal="toggled" from="PanelContainer/VBoxContainer2/HBoxContainer/old_mode" to="." method="_on_old_mode_toggled"]
 [connection signal="toggled" from="PanelContainer/VBoxContainer2/HBoxContainer2/invert" to="." method="_on_invert_toggled"]
