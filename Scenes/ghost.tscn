@@ -1,9 +1,9 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://7em70t5hrnif"]
 
-[ext_resource type="Texture2D" path="res://Images/Ghost_animation.png" id="1"]
-[ext_resource type="Script" path="res://Scripts/ghost.gd" id="2"]
-[ext_resource type="AudioStream" path="res://Sounds/sfx_sound_nagger1.wav" id="3"]
-[ext_resource type="Texture2D" path="res://Images/ghost_spawn.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://dpmx5k7k6tli4" path="res://Images/Ghost_animation.png" id="1"]
+[ext_resource type="Script" uid="uid://dh4gu4x2vy4u" path="res://Scripts/ghost.gd" id="2"]
+[ext_resource type="AudioStream" uid="uid://d2brlywald3li" path="res://Sounds/sfx_sound_nagger1.wav" id="3"]
+[ext_resource type="Texture2D" uid="uid://dosmm1u54ccoi" path="res://Images/ghost_spawn.png" id="4"]
 
 [sub_resource type="RectangleShape2D" id="1"]
 size = Vector2(44.5, 50.5)
@@ -377,6 +377,7 @@ switch_mode = 2
 [sub_resource type="AnimationNodeStateMachineTransition" id="18"]
 
 [sub_resource type="AnimationNodeStateMachine" id="19"]
+states/Start/position = Vector2(26.399994, 54.08)
 states/idle/node = SubResource("9")
 states/idle/position = Vector2(153, 44)
 states/move/node = SubResource("14")
@@ -384,7 +385,7 @@ states/move/position = Vector2(359, 54)
 states/spawn/node = SubResource("15")
 states/spawn/position = Vector2(112, 145)
 transitions = ["spawn", "idle", SubResource("16"), "idle", "move", SubResource("17"), "move", "idle", SubResource("18")]
-graph_offset = Vector2(19, -9)
+graph_offset = Vector2(-257.42303, -9)
 
 [node name="Ghost" type="CharacterBody2D" unique_id=984754123]
 script = ExtResource("2")
@@ -397,9 +398,9 @@ shape = SubResource("1")
 libraries/ = SubResource("AnimationLibrary_3btnm")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=106467627]
-texture = ExtResource("1")
-hframes = 6
-vframes = 4
+texture = ExtResource("4")
+hframes = 7
+frame = 6
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1596504837]
 

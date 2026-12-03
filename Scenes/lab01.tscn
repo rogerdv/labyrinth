@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://b66yedpncq63r"]
 
 [ext_resource type="TileSet" uid="uid://c8wosfkjv4qxq" path="res://Scenes/tileset.tres" id="1"]
-[ext_resource type="PackedScene" path="res://Scenes/player.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://cheoan1km5cwv" path="res://Scenes/player.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://UI/UI.tscn" id="3"]
 [ext_resource type="AudioStream" uid="uid://cil6rsuhk8lwd" path="res://Sounds/In_the_Hall_of_the_Mountain_King_Peer_Gynt.ogg" id="4"]
 [ext_resource type="Script" uid="uid://b8us7xwauhsld" path="res://Scripts/SceneInfo.gd" id="7"]

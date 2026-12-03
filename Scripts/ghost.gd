@@ -12,7 +12,7 @@ var DelayCounter = 0
 func _ready() -> void:
 	$Sprite2D.visible = false
 	$Area2D.monitoring = false
-	#$AnimationPlayer.play("idle")
+	
 
 
 func _process(delta: float) -> void:

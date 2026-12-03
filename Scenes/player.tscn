@@ -12,6 +12,7 @@ size = Vector2(23.9572, 43.1736)
 
 [sub_resource type="Animation" id="2"]
 resource_name = "idle"
+loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -575,7 +576,11 @@ animation = &"teleport"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="28"]
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_x3wgy"]
+advance_mode = 2
+
 [sub_resource type="AnimationNodeStateMachine" id="29"]
+states/Start/position = Vector2(-17.600006, 48.8)
 states/idle/node = SubResource("17")
 states/idle/position = Vector2(125, 48)
 states/move_vector/node = SubResource("23")
@@ -584,8 +589,8 @@ states/petrify/node = SubResource("24")
 states/petrify/position = Vector2(125, 123)
 states/teleport/node = SubResource("25")
 states/teleport/position = Vector2(312, 158)
-transitions = ["idle", "move_vector", SubResource("26"), "move_vector", "idle", SubResource("27"), "teleport", "idle", SubResource("28")]
-graph_offset = Vector2(-4, -18)
+transitions = ["idle", "move_vector", SubResource("26"), "move_vector", "idle", SubResource("27"), "teleport", "idle", SubResource("28"), "Start", "idle", SubResource("AnimationNodeStateMachineTransition_x3wgy")]
+graph_offset = Vector2(-325.21405, -18)
 
 [node name="player" type="CharacterBody2D" unique_id=1737146581]
 script = ExtResource("1")
@@ -598,6 +603,7 @@ shape = SubResource("1")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=236725712]
 z_index = 1
+texture = ExtResource("2")
 hframes = 9
 vframes = 4
 

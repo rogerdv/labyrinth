@@ -1,6 +1,5 @@
 extends Control
 
-var plugin 
 
 func _ready():	
 	$PanelContainer/VBoxContainer2/HBoxContainer/old_mode.button_pressed = GameInstance.old_mode
