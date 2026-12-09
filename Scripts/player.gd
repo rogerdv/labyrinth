@@ -138,7 +138,7 @@ func _physics_process(delta):
 					#panel.x = map_point.x
 					#panel.y = map_point.y
 					panel.tmap = collider
-					get_parent().get_node("../CanvasLayer").add_child(panel)
+					get_parent().get_node("CanvasLayer").add_child(panel)
 				"exit":
 					var exit_door = exit_anim.instantiate()
 					exit_door.connect("finished", Callable(self, "_exit_anim_end"))
