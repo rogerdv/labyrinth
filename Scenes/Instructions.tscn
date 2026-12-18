@@ -1,23 +1,22 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bqujfip3606kd"]
 
 [ext_resource type="FontFile" path="res://UI/ale_title.tres" id="1"]
-[ext_resource type="Theme" path="res://UI/lab_theme.tres" id="2"]
-[ext_resource type="Texture2D" path="res://Images/door.png" id="3"]
-[ext_resource type="Texture2D" path="res://Images/bomb.png" id="4"]
-[ext_resource type="Texture2D" path="res://Images/time bonus.png" id="5"]
-[ext_resource type="Texture2D" path="res://Images/Key.png" id="7"]
-[ext_resource type="StyleBox" path="res://UI/buttonstyle_normal.tres" id="8"]
-[ext_resource type="StyleBox" path="res://UI/buttonstyle_pressed.tres" id="9"]
-[ext_resource type="Script" path="res://Scripts/UI/InstructionsUI.gd" id="10"]
-[ext_resource type="Texture2D" path="res://Images/ghost.png" id="11"]
-[ext_resource type="Script" path="res://Scripts/UI/focus_control.gd" id="12"]
-[ext_resource type="Texture2D" path="res://Images/exit_door.png" id="13"]
+[ext_resource type="Theme" uid="uid://bdd2flhyphv6d" path="res://UI/lab_theme.tres" id="2"]
+[ext_resource type="Texture2D" uid="uid://bifyriyko0ap7" path="res://Images/door.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://crwp67sskbwyr" path="res://Images/bomb.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://cvjpymwn1ey8d" path="res://Images/time bonus.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://dx6e26cchjmyj" path="res://Images/Key.png" id="7"]
+[ext_resource type="Script" uid="uid://3q0s8whj8yp7" path="res://Scripts/UI/InstructionsUI.gd" id="10"]
+[ext_resource type="Texture2D" uid="uid://b5cwjuloyg6m5" path="res://Images/ghost.png" id="11"]
+[ext_resource type="Script" uid="uid://b8nuhun0ilfuf" path="res://Scripts/UI/focus_control.gd" id="12"]
+[ext_resource type="Texture2D" uid="uid://dbvxr1ldcw6oj" path="res://Images/exit_door.png" id="13"]
 
 [node name="Control" type="Control" unique_id=40572707]
 layout_mode = 3
-anchors_preset = 0
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+theme = ExtResource("2")
 script = ExtResource("10")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1471007802]
@@ -152,10 +151,6 @@ text = "map"
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 size_flags_horizontal = 4
-theme = ExtResource("2")
-theme_override_styles/normal = ExtResource("8")
-theme_override_styles/pressed = ExtResource("9")
-theme_override_styles/hover = ExtResource("8")
 text = "close"
 script = ExtResource("12")
 

@@ -1,18 +1,18 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://g1l3l7t6wo7k"]
 
 [ext_resource type="FontFile" path="res://UI/ale_regular_med.tres" id="1"]
+[ext_resource type="Theme" uid="uid://bdd2flhyphv6d" path="res://UI/lab_theme.tres" id="1_5f0st"]
 [ext_resource type="FontFile" path="res://UI/ale_title.tres" id="2"]
-[ext_resource type="StyleBox" path="res://UI/buttonstyle_normal.tres" id="3"]
-[ext_resource type="StyleBox" path="res://UI/buttonstyle_pressed.tres" id="4"]
-[ext_resource type="Script" path="res://Scripts/UI/DefeatUI.gd" id="5"]
-[ext_resource type="AudioStream" path="res://Sounds/LS_Lose_8bit.ogg" id="6"]
-[ext_resource type="Script" path="res://Scripts/UI/focus_control.gd" id="7"]
+[ext_resource type="Script" uid="uid://40i4s103r4ss" path="res://Scripts/UI/DefeatUI.gd" id="5"]
+[ext_resource type="AudioStream" uid="uid://bdcad7d3sj4qb" path="res://Sounds/LS_Lose_8bit.ogg" id="6"]
+[ext_resource type="Script" uid="uid://b8nuhun0ilfuf" path="res://Scripts/UI/focus_control.gd" id="7"]
 
 [node name="Defeat" type="Control" unique_id=1282937733]
 layout_mode = 3
-anchors_preset = 0
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+theme = ExtResource("1_5f0st")
 script = ExtResource("5")
 
 [node name="Label" type="Label" parent="." unique_id=1975802022]
@@ -54,9 +54,6 @@ offset_left = -78.0
 offset_top = -98.0
 offset_right = 81.0
 offset_bottom = -32.0
-theme_override_styles/normal = ExtResource("3")
-theme_override_styles/pressed = ExtResource("4")
-theme_override_styles/hover = ExtResource("3")
 theme_override_fonts/font = ExtResource("1")
 text = "back_menu"
 script = ExtResource("7")

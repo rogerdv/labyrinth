@@ -53,7 +53,7 @@ func _input(event):
 				
 		if event.keycode==KEY_A:
 			dir_vec.x=-1			
-			
+	
 		if event.keycode==KEY_D:
 			dir_vec.x=1			
 					
@@ -128,29 +128,38 @@ func _physics_process(delta):
 				
 			match tile_name:
 				"door":					
-					 # disable collider
+					# Disable collision with doors to prevent multiple triggers
 					get_parent().ToggleCollision(true)
-					# pause and display question
+					
+					# Pause game and display question panel
 					var panel = preload("res://UI/QuestionPanel.tscn").instantiate()
-					#panel.connect("correct",get_parent().get_node("../SceneInfo"),"correct")
-					#panel.connect("wrong",get_parent().get_node("../SceneInfo"),"wrong")
+					#panel.connect("correct", get_parent().get_node("../SceneInfo"), "correct")
+					#panel.connect("wrong", get_parent().get_node("../SceneInfo"), "wrong")
 					panel.mode = 1
-					#panel.x = map_point.x
-					#panel.y = map_point.y
-					panel.tmap = collider
-					get_parent().get_node("CanvasLayer").add_child(panel)
+					
+					# Position panel at the door tile location (centered on tile)
+					local_pos = collider.to_local(collision.get_position())
+					local_pos.y -= 20  # Adjust vertically for centering
+					panel.position = local_pos
+					
+					get_parent().get_node("../CanvasLayer").add_child(panel)
 				"exit":
+					# Disable collision to prevent multiple triggers
+					get_parent().ToggleCollision(true)
+					
 					var exit_door = exit_anim.instantiate()
-					exit_door.connect("finished", Callable(self, "_exit_anim_end"))
+					
+					# Position the exit animation at the tile location (centered)
+					local_pos = collider.to_local(collision.get_position())
+					local_pos.y -= 20  # Adjust vertically for centering
+					exit_door.position = local_pos
 					get_parent().get_parent().add_child(exit_door)
-					#exit_door.position =collider.map_to_local(Vector2(map_point.x, map_point.y))
-		stream_player.stop()
-		
+					
+					# Connect the finished signal to trigger level change
+					exit_door.connect("finished", Callable(self, "_exit_anim_end"))
+		stream_player.stop()		
 
-			#$RayCast2D.target_position = vec* Vector2(30,30)
-			#print("Collided with: ", coll.collider.name)
-				
-		
+
 func _process(delta: float) -> void:
 	if map_mode:
 		counter+=delta
@@ -197,3 +206,9 @@ func _petrify():
 
 func _teleport():	
 	emit_signal("animation_finished","teleport")
+
+
+func _exit_anim_end():
+	# Animation finished - trigger level change to next scene
+	print("Exiting through door to next level...")
+	get_tree().change_scene_to_file("res://Scenes/" + GameInstance.NextLevel)

@@ -1,19 +1,18 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cnrayr36v4ruh"]
 
 [ext_resource type="FontFile" path="res://UI/ale_regular_med.tres" id="1"]
-[ext_resource type="Script" path="res://Scripts/UI/VictoryUI.gd" id="2"]
-[ext_resource type="Theme" path="res://UI/lab_theme.tres" id="3"]
+[ext_resource type="Script" uid="uid://k8bfjisj477a" path="res://Scripts/UI/VictoryUI.gd" id="2"]
+[ext_resource type="Theme" uid="uid://bdd2flhyphv6d" path="res://UI/lab_theme.tres" id="3"]
 [ext_resource type="FontFile" path="res://UI/ale_title.tres" id="4"]
-[ext_resource type="StyleBox" path="res://UI/buttonstyle_normal.tres" id="5"]
-[ext_resource type="StyleBox" path="res://UI/buttonstyle_pressed.tres" id="6"]
-[ext_resource type="Script" path="res://Scripts/UI/focus_control.gd" id="7"]
-[ext_resource type="AudioStream" path="res://Sounds/LS_Minuet_8bit.ogg" id="8"]
+[ext_resource type="Script" uid="uid://b8nuhun0ilfuf" path="res://Scripts/UI/focus_control.gd" id="7"]
+[ext_resource type="AudioStream" uid="uid://papu83kcf41e" path="res://Sounds/LS_Minuet_8bit.ogg" id="8"]
 
 [node name="Control" type="Control" unique_id=33951413]
 layout_mode = 3
-anchors_preset = 0
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+theme = ExtResource("3")
 script = ExtResource("2")
 
 [node name="Label2" type="Label" parent="." unique_id=2133463515]
@@ -34,9 +33,6 @@ offset_left = 225.081
 offset_top = 416.183
 offset_right = 329.081
 offset_bottom = 452.183
-theme_override_styles/normal = ExtResource("5")
-theme_override_styles/pressed = ExtResource("6")
-theme_override_styles/hover = ExtResource("5")
 text = "back_menu"
 script = ExtResource("7")
 
@@ -46,9 +42,6 @@ offset_left = 593.081
 offset_top = 417.183
 offset_right = 718.081
 offset_bottom = 454.183
-theme_override_styles/normal = ExtResource("5")
-theme_override_styles/pressed = ExtResource("6")
-theme_override_styles/hover = ExtResource("5")
 text = "main_quit"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1271629848]
