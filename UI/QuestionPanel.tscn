@@ -20,37 +20,45 @@ region_rect = Rect2(0, 0, 735, 735)
 
 [node name="Control" type="Control" unique_id=473255906]
 layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("7")
+script = ExtResource("3")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=927621626]
+layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -427.0
-offset_top = -240.0
-offset_right = 427.0
-offset_bottom = 240.0
-theme = ExtResource("7")
-script = ExtResource("3")
-
-[node name="PanelContainer" type="PanelContainer" parent="." unique_id=927621626]
-layout_mode = 0
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -333.0
-offset_top = -231.0
-offset_right = 337.0
-offset_bottom = 233.0
+offset_left = -297.0
+offset_top = -198.0
+offset_right = 335.0
+offset_bottom = 232.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_styles/panel = SubResource("1")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1309816744]
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1505349467]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=1309816744]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 4
 
-[node name="question" type="Label" parent="PanelContainer/VBoxContainer" unique_id=2027188901]
+[node name="question" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=2027188901]
 custom_minimum_size = Vector2(485, 30)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -59,15 +67,16 @@ theme = ExtResource("7")
 theme_override_colors/font_color = Color(0.968627, 0.933333, 0.933333, 1)
 theme_override_fonts/font = ExtResource("6")
 text = "AAAA Here goes the very long question text BBB???"
+vertical_alignment = 1
 
-[node name="topic" type="Label" parent="PanelContainer/VBoxContainer" unique_id=1425331907]
+[node name="topic" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1425331907]
 custom_minimum_size = Vector2(200, 15)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
 text = "topic"
 
-[node name="a1" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1396496123]
+[node name="a1" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1396496123]
 custom_minimum_size = Vector2(400, 35)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -77,7 +86,7 @@ focus_neighbor_bottom = NodePath("../a2")
 theme = ExtResource("7")
 script = ExtResource("2")
 
-[node name="a2" type="Button" parent="PanelContainer/VBoxContainer" unique_id=2036082854]
+[node name="a2" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=2036082854]
 custom_minimum_size = Vector2(400, 35)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -86,7 +95,7 @@ focus_neighbor_top = NodePath("../a1")
 focus_neighbor_bottom = NodePath("../a3")
 theme = ExtResource("7")
 
-[node name="a3" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1178461453]
+[node name="a3" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1178461453]
 custom_minimum_size = Vector2(400, 35)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -95,7 +104,7 @@ focus_neighbor_top = NodePath("../a2")
 focus_neighbor_bottom = NodePath("../a4")
 theme = ExtResource("7")
 
-[node name="a4" type="Button" parent="PanelContainer/VBoxContainer" unique_id=915149006]
+[node name="a4" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=915149006]
 custom_minimum_size = Vector2(400, 35)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -104,12 +113,12 @@ focus_neighbor_top = NodePath("../a3")
 focus_neighbor_bottom = NodePath("../a1")
 theme = ExtResource("7")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=946016468]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=946016468]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 10
 
-[node name="time" type="Label" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=1767043050]
+[node name="time" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1767043050]
 custom_minimum_size = Vector2(64, 0)
 layout_mode = 2
 size_flags_vertical = 3
@@ -120,20 +129,21 @@ text = "7"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="UseKey" type="Button" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=1825492527]
+[node name="UseKey" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1825492527]
 layout_mode = 2
 theme_override_styles/normal = SubResource("4")
 theme_override_styles/pressed = SubResource("3")
 theme_override_styles/hover = SubResource("2")
 icon = ExtResource("8")
 flat = true
+icon_alignment = 1
 script = ExtResource("9")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1714365849]
 
-[connection signal="pressed" from="PanelContainer/VBoxContainer/a1" to="." method="AnswerPressed" binds= [0]]
-[connection signal="pressed" from="PanelContainer/VBoxContainer/a2" to="." method="AnswerPressed" binds= [1]]
-[connection signal="pressed" from="PanelContainer/VBoxContainer/a3" to="." method="AnswerPressed" binds= [2]]
-[connection signal="pressed" from="PanelContainer/VBoxContainer/a4" to="." method="AnswerPressed" binds= [3]]
-[connection signal="pressed" from="PanelContainer/VBoxContainer/HBoxContainer/UseKey" to="." method="_on_UseKey_pressed"]
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/a1" to="." method="AnswerPressed" binds= [0]]
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/a2" to="." method="AnswerPressed" binds= [1]]
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/a3" to="." method="AnswerPressed" binds= [2]]
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/a4" to="." method="AnswerPressed" binds= [3]]
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/UseKey" to="." method="_on_UseKey_pressed"]
 [connection signal="finished" from="AudioStreamPlayer" to="." method="_on_AudioStreamPlayer_finished"]

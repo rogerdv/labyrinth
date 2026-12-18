@@ -21,7 +21,7 @@ var failed=false
 var answered=false
 
 func _ready() -> void:			
-	$PanelContainer/VBoxContainer/HBoxContainer/time.text = str(counter)	
+	$PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/time.text = str(counter)	
 	
 	if (mode == 1):
 		# get a random question
@@ -31,12 +31,12 @@ func _ready() -> void:
 		question = GameInstance.get_ghost_rand_question()
 
 	# populate question, topic and choices
-	$PanelContainer/VBoxContainer/question.text = question["question"]
-	$PanelContainer/VBoxContainer/topic.text = question["topic"]
-	$PanelContainer/VBoxContainer/a1.text = question['choices'][0]["answer"]
-	$PanelContainer/VBoxContainer/a2.text = question['choices'][1]["answer"]
-	$PanelContainer/VBoxContainer/a3.text = question['choices'][2]["answer"]
-	$PanelContainer/VBoxContainer/a4.text = question['choices'][3]["answer"]
+	$PanelContainer/MarginContainer/VBoxContainer/question.text = question["question"]
+	$PanelContainer/MarginContainer/VBoxContainer/topic.text = question["topic"]
+	$PanelContainer/MarginContainer/VBoxContainer/a1.text = question['choices'][0]["answer"]
+	$PanelContainer/MarginContainer/VBoxContainer/a2.text = question['choices'][1]["answer"]
+	$PanelContainer/MarginContainer/VBoxContainer/a3.text = question['choices'][2]["answer"]
+	$PanelContainer/MarginContainer/VBoxContainer/a4.text = question['choices'][3]["answer"]
 
 	GameInstance.paused = true
 	_get_player().mute_sound()
@@ -50,10 +50,10 @@ func _process(delta: float) -> void:
 		timer = 0
 		counter -= 1
 		if counter > 0:
-			$PanelContainer/VBoxContainer/HBoxContainer/time.text = str(counter)
+			$PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/time.text = str(counter)
 		else:
 			counter = 0
-			$PanelContainer/VBoxContainer/HBoxContainer/time.text = str(counter)
+			$PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/time.text = str(counter)
 			_on_timeout()
 
 
