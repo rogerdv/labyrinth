@@ -14,7 +14,7 @@ func _ready() -> void:
 	$TextureProgressBar.value = GameInstance.time / GameInstance.MAXTIME * 100	
 	if GameInstance.NextScene.find("victory",0)==-1:
 		var st = GameInstance.NextScene.left(GameInstance.NextScene.length()-5)
-		var num = st.right(st.length()-2)	
+		var num = st.right(2)
 		get_node("MarginContainer/levels/"+num).texture = player_icon
 	else:
 		get_node("MarginContainer/levels/18").texture = player_icon

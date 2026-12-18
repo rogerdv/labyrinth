@@ -6,7 +6,6 @@ extends CharacterBody2D
 @onready var stream_player = $AudioStreamPlayer2D
 
 const bomb = preload("res://Scenes/bomb_projectile.tscn")
-var exit_anim = preload("res://Scenes/animated_exit.tscn")
 var vec:Vector2
 var steps = preload("res://Sounds/stepstone_1.wav")
 var map_mode:bool = false
@@ -82,8 +81,8 @@ func _input(event):
 
 
 func _physics_process(delta):
-	var collider
-	var tile_name:String
+	if GameInstance.paused:
+		return
 
 	# mobile devices
 	if DisplayServer.is_touchscreen_available() and joystick:		
@@ -112,52 +111,35 @@ func _physics_process(delta):
 			$AudioStreamPlayer2D.stop()		
 
 			
-	var collision = get_last_slide_collision()
-	if collision:
-		collider = collision.get_collider()
-		if collider is TileMapLayer:
-			
-			var local_pos = collider.to_local(collision.get_position())
-			var cell_coords = collider.local_to_map(local_pos)
-			
-			# Obtener TileData (el primer parámetro es el índice de capa Layer, generalmente 0)
-			var tile_data = collider.get_cell_tile_data(cell_coords)
-			if tile_data:
-				tile_name = tile_data.get_custom_data("name")
-				print(tile_name)
-				
-			match tile_name:
-				"door":					
-					# Disable collision with doors to prevent multiple triggers
-					get_parent().ToggleCollision(true)
-					
-					# Pause game and display question panel
-					var panel = preload("res://UI/QuestionPanel.tscn").instantiate()
-					#panel.connect("correct", get_parent().get_node("../SceneInfo"), "correct")
-					#panel.connect("wrong", get_parent().get_node("../SceneInfo"), "wrong")
-					panel.mode = 1
-					
-					# Position panel at the door tile location (centered on tile)
-					local_pos = collider.to_local(collision.get_position())
-					local_pos.y -= 20  # Adjust vertically for centering
-					panel.position = local_pos
-					
-					get_parent().get_node("../CanvasLayer").add_child(panel)
-				"exit":
-					# Disable collision to prevent multiple triggers
-					get_parent().ToggleCollision(true)
-					
-					var exit_door = exit_anim.instantiate()
-					
-					# Position the exit animation at the tile location (centered)
-					local_pos = collider.to_local(collision.get_position())
-					local_pos.y -= 20  # Adjust vertically for centering
-					exit_door.position = local_pos
-					get_parent().get_parent().add_child(exit_door)
-					
-					# Connect the finished signal to trigger level change
-					exit_door.connect("finished", Callable(self, "_exit_anim_end"))
-		stream_player.stop()		
+	if vec != Vector2.ZERO:
+		for i in get_slide_collision_count():
+			var collision = get_slide_collision(i)
+			var collider = collision.get_collider()
+			if collider is TileMapLayer:
+				# Move slightly into the hit tile so the contact point on the
+				# tile boundary resolves to the door/exit cell.
+				var hit_pos = collision.get_position() - collision.get_normal() * 1.0
+				var local_pos = collider.to_local(hit_pos)
+				var cell_coords = collider.local_to_map(local_pos)
+				var tile_data = collider.get_cell_tile_data(cell_coords)
+				if tile_data:
+					var tile_name = str(tile_data.get_custom_data("name"))
+					if tile_name == "door" or tile_name == "exit":
+						print(tile_name)
+						# Disable player collision with doors to prevent multiple triggers
+						ToggleCollision(true)
+
+						# Pause game and display question panel
+						var panel = preload("res://UI/QuestionPanel.tscn").instantiate()
+						panel.mode = 1
+						panel.x = cell_coords.x
+						panel.y = cell_coords.y
+						panel.tmap = collider
+						panel.is_exit = (tile_name == "exit")
+
+						get_parent().get_node("CanvasLayer").add_child(panel)
+						break
+	stream_player.stop()		
 
 
 func _process(delta: float) -> void:
@@ -211,4 +193,8 @@ func _teleport():
 func _exit_anim_end():
 	# Animation finished - trigger level change to next scene
 	print("Exiting through door to next level...")
-	get_tree().change_scene_to_file("res://Scenes/" + GameInstance.NextLevel)
+	GameInstance.paused = false
+	var scene_info = get_parent().get_node("SceneInfo")
+	GameInstance.NextScene = scene_info.NextLevel
+	GameInstance.score += scene_info.SceneScore
+	get_tree().change_scene_to_file("res://Scenes/transition.tscn")

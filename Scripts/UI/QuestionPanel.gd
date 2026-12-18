@@ -1,5 +1,6 @@
 extends Control
 
+signal correct
 
 var mode:int = 0
 var idx:int = 0
@@ -13,7 +14,11 @@ var ghost
 var fail_sound = preload("res://Sounds/sfx_sounds_error8.wav")
 var correct_sound = preload("res://Sounds/sfx_sounds_fanfare3.wav")
 var door_anim = preload("res://Scenes/animated_door.tscn")
+var exit_anim = preload("res://Scenes/animated_exit.tscn")
+var is_exit:bool = false
 var wrong=false
+var failed=false
+var answered=false
 
 func _ready() -> void:			
 	$PanelContainer/VBoxContainer/HBoxContainer/time.text = str(counter)	
@@ -34,10 +39,12 @@ func _ready() -> void:
 	$PanelContainer/VBoxContainer/a4.text = question['choices'][3]["answer"]
 
 	GameInstance.paused = true
-	get_parent().get_node("../player").mute_sound()
+	_get_player().mute_sound()
 
 
 func _process(delta: float) -> void:
+	if answered:
+		return
 	timer += delta
 	if timer > 1:
 		timer = 0
@@ -45,104 +52,150 @@ func _process(delta: float) -> void:
 		if counter > 0:
 			$PanelContainer/VBoxContainer/HBoxContainer/time.text = str(counter)
 		else:
-			# failed the question, time out
-			$AudioStreamPlayer.stream = fail_sound
-			if not $AudioStreamPlayer.playing:				
-				$AudioStreamPlayer.play()
-			if mode == 1:				
-				tmap.set_cell(x, y, 0)	
-				# re-enable collision detection
-				get_parent().get_node("../player").ToggleCollision(false)
-				GameInstance.paused = false
-				#queue_free()
-			else:
-				print("Time out")
-				# ghost mode, go back to start				
-				var start = get_parent().get_node("../SceneInfo").Start
-				get_parent().get_node("../player").position = start
-				get_parent().get_node("../player").ToggleCollision(false)
-				#get_parent().get_node("../player").get_animator().play("teleport")
-				GameInstance.paused = false
-				#queue_free()
+			counter = 0
+			$PanelContainer/VBoxContainer/HBoxContainer/time.text = str(counter)
+			_on_timeout()
+
+
+func _get_player():
+	return get_parent().get_node("../player")
+
+
+func _get_scene_info():
+	return get_parent().get_node("../SceneInfo")
+
+
+func _get_ui():
+	return get_parent().get_node("../CanvasLayer/UI")
+
+
+func _replace_tile_with_floor() -> void:
+	if tmap:
+		tmap.set_cell(Vector2i(x, y), 3, Vector2i(0, 0), 0)
+
+
+func _spawn_animation():
+	var anim
+	if is_exit:
+		anim = exit_anim.instantiate()
+	else:
+		anim = door_anim.instantiate()
+
+	get_parent().get_parent().add_child(anim)
+	if tmap:
+		anim.global_position = tmap.to_global(tmap.map_to_local(Vector2i(x, y)))
+
+	if is_exit:
+		anim.connect("finished", Callable(_get_player(), "_exit_anim_end"))
+
+	return anim
+
+
+func _on_timeout() -> void:
+	if answered:
+		return
+	answered = true
+	$AudioStreamPlayer.stream = fail_sound
+	if not $AudioStreamPlayer.playing:
+		$AudioStreamPlayer.play()
+
+	if mode == 1:
+		# Keep the door/exit tile: the player can try again.
+		failed = true
+	else:
+		print("Time out")
+		# ghost mode, go back to start
+		var player = _get_player()
+		var start = _get_scene_info().Start
+		player.position = start
+		player.ToggleCollision(false)
+		GameInstance.paused = false
 
 
 func AnswerPressed(extra_arg_0: int) -> void:	
+	if answered:
+		return
+
 	if question["choices"][extra_arg_0].correct == "yes":	
 		#correct
+		answered = true
 		$AudioStreamPlayer.stream = correct_sound
 		if not $AudioStreamPlayer.playing:			
 			$AudioStreamPlayer.play()
 		if mode == 1:
-			#replace tile by animated door
-			tmap.set_cell(x, y, 3)
-			var d_anim = door_anim.instantiate()
-			#d_anim.tile_map = tmap
-			#d_anim.tile_index = 3
-			#d_anim.x =x 
-			#d_anim.y = y
-			var pos =tmap.map_to_local(Vector2(x, y))
-			d_anim.position = pos+Vector2(32,32)
-			get_parent().get_parent().add_child(d_anim)
-			get_parent().get_node("../SceneInfo").SceneScore +=10
+			# replace tile by floor and play the appropriate animation
+			_replace_tile_with_floor()
+			_spawn_animation()
+			var scene_info = _get_scene_info()
+			scene_info.SceneScore += 10
 
 			# update score
-			var score = get_parent().get_node("../SceneInfo").SceneScore+GameInstance.score
-			get_parent().get_node("../CanvasLayer/UI").set_score(score)
+			var score = scene_info.SceneScore + GameInstance.score
+			_get_ui().set_score(score)
 
-			#re-enable collision detection
-			get_parent().get_node("../player").ToggleCollision(false)			
-			#queue_free()
+			# re-enable collision detection
+			_get_player().ToggleCollision(false)
 			return
-			
 		else:
 			ghost.queue_free()
 			GameInstance.SceneGhostsKilled += 1
 
-		get_parent().get_node("../SceneInfo").SceneScore +=10
+		_get_scene_info().SceneScore += 10
 
 		# update score
-		var score = get_parent().get_node("../SceneInfo").SceneScore+GameInstance.score
-		get_parent().get_node("../CanvasLayer/UI").set_score(score)
+		var score = _get_scene_info().SceneScore + GameInstance.score
+		_get_ui().set_score(score)
 
-		#re-enable collision detection
-		get_parent().get_node("../player").ToggleCollision(false)
+		# re-enable collision detection
+		_get_player().ToggleCollision(false)
 		emit_signal("correct")
+		GameInstance.paused = false
 	else:	#failed 
-		wrong=true
+		answered = true
+		failed = true
+		wrong = true
 		$AudioStreamPlayer.stream = fail_sound
 		if not $AudioStreamPlayer.playing:			
 			$AudioStreamPlayer.play()
-		
-		
-		get_parent().get_node("../player").ToggleCollision(false)
-		if mode == 1:
-			tmap.set_cell(x, y, 0)		
-		else: 	# ghost mode		
-			print("Wrong answer")	
-			
-			var start = get_parent().get_node("../SceneInfo").Start
-			get_parent().get_node("../player").position = start			
-			ghost.queue_free()
 
-	GameInstance.paused = false
-	#queue_free()
+		if mode == 1:
+			# Keep the door/exit tile. Collision and pause are restored
+			# when the failure sound finishes.
+			pass
+		else: 	# ghost mode		
+			print("Wrong answer")
+			var player = _get_player()
+			var start = _get_scene_info().Start
+			player.position = start
+			player.ToggleCollision(false)
+			ghost.queue_free()
+			GameInstance.paused = false
 
 
 func _on_UseKey_pressed() -> void:
-	if GameInstance.keys>0:
-		GameInstance.keys-=1
-		GameInstance.KeysUsed+=1
-		get_parent().get_node("../CanvasLayer/UI").set_keys(GameInstance.keys)
+	if answered:
+		return
+	if GameInstance.keys <= 0:
+		return
+	answered = true
+	GameInstance.keys -= 1
+	GameInstance.KeysUsed += 1
+	_get_ui().set_keys(GameInstance.keys)
 	if mode == 1:
-			tmap.set_cell(x, y, 3)
+		_replace_tile_with_floor()
+		_spawn_animation()
+		_get_player().ToggleCollision(false)
 	else:
-		ghost.queue_free()	
-	get_parent().get_node("../player").ToggleCollision(false)
-	GameInstance.paused = false
+		ghost.queue_free()
+		_get_player().ToggleCollision(false)
+		GameInstance.paused = false
 	queue_free()
 
 
 func _on_AudioStreamPlayer_finished():
-	if mode!=1 and wrong:
-		get_parent().get_node("../player").get_animator().start("teleport")
+	if mode != 1 and wrong:
+		_get_player().get_animator().start("teleport")
+	if mode == 1 and failed:
+		_get_player().ToggleCollision(false)
+		GameInstance.paused = false
 	queue_free()
